@@ -263,6 +263,37 @@ test('collectAppServerThreadSummaries lists archived threads only when requested
   )
 })
 
+test('collectAppServerThreadSummaries applies the unseen limit in recency order across archived and active threads', async () => {
+  const older = mainThreadWithItems()
+  const newer = {
+    ...older,
+    id: 'newer-archived',
+    updatedAt: '2024-03-09T16:06:00.000Z',
+  }
+  const readIds = []
+  const client = {
+    async request(method, params) {
+      if (method === 'thread/list') {
+        return { data: [params.archived ? newer : older], nextCursor: null }
+      }
+      if (method === 'thread/read') {
+        readIds.push(params.threadId)
+        return { thread: params.threadId === newer.id ? newer : older }
+      }
+      throw new Error(`Unexpected request ${method}`)
+    },
+    close() {},
+  }
+
+  const { summaries, coverage } = await collectAppServerThreadSummaries({
+    includeArchived: true, limit: 1, createClient: async () => client,
+  })
+
+  assert.deepEqual(readIds, [newer.id])
+  assert.deepEqual(summaries.map(summary => summary.id), [newer.id])
+  assert.equal(coverage.excludedUnseenOverCap, 1)
+})
+
 test('collectAppServerThreadSummaries includes all source kinds when subagents are enabled', async () => {
   const calls = []
   const client = {
