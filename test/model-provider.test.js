@@ -1,4 +1,7 @@
 import test from 'node:test'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import assert from 'node:assert/strict'
 import { __test as providerTest, callTextModel } from '../lib/model-provider.js'
 
@@ -87,5 +90,40 @@ test('provider=openai gives up on a stalled Responses API call', async () => {
   } finally {
     clearInterval(keepAlive)
     globalThis.fetch = originalFetch
+  }
+})
+
+test('normalizeTimeoutMs keeps sane values and clamps ones a timer would turn into 1 ms', () => {
+  assert.equal(providerTest.normalizeTimeoutMs(5000), 5000)
+  assert.equal(providerTest.normalizeTimeoutMs('250'), 250)
+  assert.equal(providerTest.normalizeTimeoutMs(2 ** 31), 2 ** 31 - 1)
+  assert.equal(providerTest.normalizeTimeoutMs(Number.MAX_SAFE_INTEGER), 2 ** 31 - 1)
+  assert.equal(providerTest.normalizeTimeoutMs(Infinity), 2 ** 31 - 1)
+  assert.equal(providerTest.normalizeTimeoutMs(0), 15 * 60 * 1000)
+  assert.equal(providerTest.normalizeTimeoutMs(-1), 15 * 60 * 1000)
+  assert.equal(providerTest.normalizeTimeoutMs(undefined), 15 * 60 * 1000)
+  assert.equal(providerTest.normalizeTimeoutMs(NaN), 15 * 60 * 1000)
+})
+
+test('a very large timeoutMs does not make the codex-cli call time out immediately', { skip: process.platform === 'win32' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-stub-'))
+  const stub = path.join(dir, 'codex')
+  fs.writeFileSync(
+    stub,
+    '#!/bin/sh\nsleep 0.3\necho \'{"type":"item.completed","item":{"type":"agent_message","text":"{}"}}\'\n',
+    { mode: 0o755 },
+  )
+  try {
+    await assert.doesNotReject(
+      callTextModel({
+        provider: 'codex-cli',
+        model: 'm',
+        systemPrompt: 's',
+        userPrompt: 'u',
+        options: { codexBin: stub, timeoutMs: 2 ** 31 },
+      }),
+    )
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
   }
 })
