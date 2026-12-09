@@ -413,3 +413,14 @@ test('buildReport date range uses the earliest creation, not the oldest update',
 
   assert.deepEqual(report.metadata.dateRange, { start: '2020-01-01', end: '2026-01-01' })
 })
+
+test('report date range normalizes numeric and offset timestamps to UTC dates', () => {
+  const report = buildReport([
+    makeSummary({ createdAt: 1775001600, updatedAt: '1775088000000' }),
+    makeSummary({ createdAt: '2026-04-01T01:30:00+05:30', updatedAt: 1775174400 }),
+  ])
+
+  assert.deepEqual(report.metadata.dateRange, {
+    start: '2026-03-31', end: '2026-04-03',
+  })
+})
