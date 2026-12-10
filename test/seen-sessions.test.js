@@ -99,3 +99,35 @@ test('persistAnalyzedSessions redacts and privately stores archived summaries', 
     await fs.rm(dir, { recursive: true, force: true })
   }
 })
+
+test('reuses a cached session when only its timestamp representation changes', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'codex-insights-seen-'))
+  t.after(() => fs.rm(dir, { recursive: true, force: true }))
+  const summary = {
+    id: 'synthetic-timestamp-thread',
+    updatedAt: '2026-04-01T00:00:00.000Z',
+    userMessages: 2,
+    durationMinutes: 2,
+    transcriptForAnalysis: 'Synthetic substantive session.',
+  }
+  await persistAnalyzedSessions(dir, [summary])
+  const epochMs = Date.parse(summary.updatedAt)
+  let reads = 0
+  const load = (updatedAt) => loadUnseenAwarePopulation({
+    eligibleThreads: [{ id: summary.id, updatedAt }],
+    coverage: createCoverage('synthetic'),
+    usageDataDir: dir,
+    readSummary: async () => {
+      reads += 1
+      return { ...summary, updatedAt }
+    },
+  })
+
+  const equivalent = await load(String(epochMs))
+  assert.equal(equivalent.coverage.reused, 1)
+  assert.equal(reads, 0)
+
+  const changed = await load(String(epochMs + 1000))
+  assert.equal(changed.coverage.reused, 0)
+  assert.equal(reads, 1)
+})
