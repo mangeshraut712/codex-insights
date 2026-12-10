@@ -413,3 +413,38 @@ test('buildReport date range uses the earliest creation, not the oldest update',
 
   assert.deepEqual(report.metadata.dateRange, { start: '2020-01-01', end: '2026-01-01' })
 })
+
+test('report date range normalizes numeric and offset timestamps to UTC dates', () => {
+  const report = buildReport([
+    makeSummary({ createdAt: 1775001600, updatedAt: '1775088000000' }),
+    makeSummary({ createdAt: '2026-04-01T01:30:00+05:30', updatedAt: 1775174400 }),
+  ])
+
+  assert.deepEqual(report.metadata.dateRange, {
+    start: '2026-03-31', end: '2026-04-03',
+  })
+})
+
+test('report date range ignores numeric timestamps outside the JavaScript Date range', () => {
+  const report = buildReport([
+    makeSummary({ id: 'valid' }),
+    makeSummary({ id: 'overflow-number', updatedAt: 8_640_000_000_000_001 }),
+    makeSummary({ id: 'overflow-string', updatedAt: '8640000000000001' }),
+  ])
+
+  assert.deepEqual(report.metadata.dateRange, { start: '2026-04-01', end: '2026-04-02' })
+  assert.match(renderTerminalSummary(report), /2026-04-01 -> 2026-04-02/)
+})
+
+test('report shows complete UTC dates for extended-year timestamps', async (t) => {
+  const report = buildReport([
+    makeSummary({ createdAt: '-000001-03-04T00:00:00Z', updatedAt: 8_640_000_000_000_000 }),
+  ], { insightsOverride: createSampleReport().insights })
+  assert.deepEqual(report.metadata.dateRange, { start: '-000001-03-04', end: '+275760-09-13' })
+  assert.match(renderTerminalSummary(report), /-000001-03-04 -> \+275760-09-13/)
+
+  const outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codex-insights-extended-year-'))
+  t.after(() => fs.rm(outDir, { recursive: true, force: true }))
+  const { htmlPath } = await writeReportFiles(report, { outDir, archiveCopies: false })
+  assert.match(await fs.readFile(htmlPath, 'utf8'), /-000001-03-04 -&gt; \+275760-09-13/)
+})
