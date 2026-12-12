@@ -3,15 +3,15 @@
   "name": "Mangesh Raut",
   "handle": "mangeshraut712",
   "intro": "Account-wide Codex activity, shared by choice.",
-  "generatedAt": "2026-12-10T09:13:22.505Z",
+  "generatedAt": "2026-12-12T19:27:20.468Z",
   "stats": [
     {
       "label": "Lifetime tokens",
-      "value": "18.7B"
+      "value": "25.9B"
     },
     {
       "label": "Peak tokens",
-      "value": "2B"
+      "value": "3B"
     },
     {
       "label": "Longest chat",
@@ -19,11 +19,11 @@
     },
     {
       "label": "Current streak",
-      "value": "23 days"
+      "value": "27 days"
     },
     {
       "label": "Longest streak",
-      "value": "23 days"
+      "value": "27 days"
     }
   ],
   "activity": {
@@ -192,7 +192,23 @@
       },
       {
         "date": "2026-12-08",
-        "value": 170906874
+        "value": 702781482
+      },
+      {
+        "date": "2026-12-09",
+        "value": 2208327433
+      },
+      {
+        "date": "2026-12-10",
+        "value": 700180120
+      },
+      {
+        "date": "2026-12-11",
+        "value": 3031878774
+      },
+      {
+        "date": "2026-12-12",
+        "value": 709442136
       }
     ],
     "weekly": [
@@ -222,7 +238,7 @@
       },
       {
         "date": "2026-12-06",
-        "value": 3250750231
+        "value": 10432453302
       }
     ],
     "cumulative": [
@@ -388,7 +404,23 @@
       },
       {
         "date": "2026-12-08",
-        "value": 18680305522
+        "value": 19212180130
+      },
+      {
+        "date": "2026-12-09",
+        "value": 21420507563
+      },
+      {
+        "date": "2026-12-10",
+        "value": 22120687683
+      },
+      {
+        "date": "2026-12-11",
+        "value": 25152566457
+      },
+      {
+        "date": "2026-12-12",
+        "value": 25862008593
       }
     ]
   },
@@ -399,23 +431,23 @@
       "rows": [
         {
           "label": "Fast Mode",
-          "value": "0%"
+          "value": "1%"
         },
         {
           "label": "Most used reasoning",
-          "value": "Medium · 45%"
+          "value": "Medium · 43%"
         },
         {
           "label": "Skills explored",
-          "value": "94"
+          "value": "105"
         },
         {
           "label": "Total skills used",
-          "value": "3,887"
+          "value": "4,345"
         },
         {
           "label": "Total chats",
-          "value": "1,970"
+          "value": "2,571"
         }
       ]
     },
@@ -426,30 +458,30 @@
         {
           "label": "unified-computer-use",
           "prefix": "@",
-          "value": "9,446 runs"
+          "value": "14,344 runs"
         },
         {
           "label": "GitHub",
           "prefix": "@",
-          "value": "4,406 runs"
+          "value": "5,119 runs"
+        },
+        {
+          "label": "codex-app-tools",
+          "prefix": "@",
+          "value": "3,309 runs"
+        },
+        {
+          "label": "Gmail",
+          "prefix": "@",
+          "value": "1,973 runs"
         },
         {
           "label": "Threads",
           "prefix": "@",
           "value": "1,861 runs"
-        },
-        {
-          "label": "Gmail",
-          "prefix": "@",
-          "value": "1,779 runs"
-        },
-        {
-          "label": "codex-app-tools",
-          "prefix": "@",
-          "value": "1,421 runs"
         }
       ]
     }
   ],
-  "footer": "Codex account stats as of 2026-12-08, across all devices. Aggregates only; this snapshot does not update automatically."
+  "footer": "Codex account stats as of 2026-12-12, across all devices. Aggregates only; this snapshot does not update automatically."
 }
