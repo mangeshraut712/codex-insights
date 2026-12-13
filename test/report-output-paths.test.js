@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -44,4 +44,20 @@ test('the same new file through a directory alias is rejected before writing', a
     htmlPath: path.join(alias, 'report.json'),
   }), conflict)
   await assert.rejects(readFile(path.join(outDir, 'report.json')), { code: 'ENOENT' })
+})
+
+test('rejects new case-only aliases on a case-insensitive volume', async t => {
+  const outDir = await mkdtemp(path.join(os.tmpdir(), 'insights-output-'))
+  t.after(() => rm(outDir, { recursive: true, force: true }))
+  const probe = path.join(outDir, 'probe')
+  await writeFile(probe, '')
+  const insensitive = await access(path.join(outDir, 'PROBE')).then(() => true, () => false)
+  const options = { outDir, htmlPath: path.join(outDir, 'REPORT.JSON') }
+  if (insensitive) {
+    await assert.rejects(writeReportFiles(createSampleReport(), options), conflict)
+    await assert.rejects(access(path.join(outDir, 'report.json')), { code: 'ENOENT' })
+  } else {
+    await writeReportFiles(createSampleReport(), options)
+    assert.notEqual(await readFile(path.join(outDir, 'report.json'), 'utf8'), await readFile(options.htmlPath, 'utf8'))
+  }
 })
