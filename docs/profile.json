@@ -3,11 +3,11 @@
   "name": "Mangesh Raut",
   "handle": "mangeshraut712",
   "intro": "Account-wide Codex activity, shared by choice.",
-  "generatedAt": "2026-12-12T19:27:20.468Z",
+  "generatedAt": "2026-12-13T15:11:29.682Z",
   "stats": [
     {
       "label": "Lifetime tokens",
-      "value": "25.9B"
+      "value": "26.2B"
     },
     {
       "label": "Peak tokens",
@@ -208,7 +208,7 @@
       },
       {
         "date": "2026-12-12",
-        "value": 709442136
+        "value": 1006156807
       }
     ],
     "weekly": [
@@ -238,7 +238,7 @@
       },
       {
         "date": "2026-12-06",
-        "value": 10432453302
+        "value": 10729167973
       }
     ],
     "cumulative": [
@@ -420,7 +420,7 @@
       },
       {
         "date": "2026-12-12",
-        "value": 25862008593
+        "value": 26158723264
       }
     ]
   },
@@ -443,11 +443,11 @@
         },
         {
           "label": "Total skills used",
-          "value": "4,345"
+          "value": "4,380"
         },
         {
           "label": "Total chats",
-          "value": "2,571"
+          "value": "2,574"
         }
       ]
     },
@@ -458,22 +458,22 @@
         {
           "label": "unified-computer-use",
           "prefix": "@",
-          "value": "14,344 runs"
+          "value": "14,518 runs"
         },
         {
           "label": "GitHub",
           "prefix": "@",
-          "value": "5,119 runs"
+          "value": "5,207 runs"
         },
         {
           "label": "codex-app-tools",
           "prefix": "@",
-          "value": "3,309 runs"
+          "value": "3,315 runs"
         },
         {
           "label": "Gmail",
           "prefix": "@",
-          "value": "1,973 runs"
+          "value": "1,988 runs"
         },
         {
           "label": "Threads",
@@ -483,5 +483,5 @@
       ]
     }
   ],
-  "footer": "Codex account stats as of 2026-12-12, across all devices. Aggregates only; this snapshot does not update automatically."
+  "footer": "Codex account stats as of 2026-12-13, across all devices. Aggregates only; this snapshot does not update automatically."
 }
