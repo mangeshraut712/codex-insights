@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -32,4 +32,16 @@ test('CLI rejects conflicting custom destinations before cleanup or collection',
     cleanupExpiredReportCopies: () => assert.fail('must not touch the output directory'),
     collectThreadData: () => assert.fail('must not collect session data'),
   }), conflict)
+})
+
+test('the same new file through a directory alias is rejected before writing', async t => {
+  const outDir = await mkdtemp(path.join(os.tmpdir(), 'insights-output-'))
+  t.after(() => rm(outDir, { recursive: true, force: true }))
+  const alias = path.join(outDir, 'alias')
+  await symlink(outDir, alias, 'junction')
+  await assert.rejects(writeReportFiles(createSampleReport(), {
+    outDir,
+    htmlPath: path.join(alias, 'report.json'),
+  }), conflict)
+  await assert.rejects(readFile(path.join(outDir, 'report.json')), { code: 'ENOENT' })
 })
