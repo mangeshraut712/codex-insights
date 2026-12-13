@@ -1,37 +1,41 @@
-# Codex Insights: `/insights` for OpenAI Codex
+# Codex Insights
+
+Turn your local Codex sessions into an HTML report you can explore and JSON you can analyze. See which projects had the most sessions, which tools you used and how much of your history the report covered.
 
 [![CI](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-brightgreen.svg)](https://nodejs.org)
 [![npm downloads per week](https://img.shields.io/npm/dw/@mangeshraut712/codex-insights)](https://www.npmjs.com/package/@mangeshraut712/codex-insights)
 
-**640 npm downloads** from launch on November 12 through November 22, 2026. [Verify on npm](https://api.npmjs.org/downloads/point/2026-11-12:2026-11-22/@mangeshraut712/codex-insights).
+[Install the skill](docs/install.md) · [Try synthetic data](docs/examples.md) · [Privacy and coverage](docs/privacy-and-trust.md) · [Maintenance and downloads](#project-status-and-adoption)
 
-If Insights helped you spot a pattern in your Codex sessions, [star the repository](https://github.com/mangeshraut712/codex-insights) or [support development on GitHub Sponsors](https://github.com/sponsors/mangeshraut712).
+## Choose a starting point
 
-This community `$insights` skill adds a private report on how you work with Codex, plus a public profile page you can share.
+| Goal | How to start | What to expect |
+| --- | --- | --- |
+| Explore without reading personal sessions | [Generate the sample report](docs/examples.md) | Synthetic data and a prewritten narrative. No model calls. |
+| Review your own week | Run the command below | A private report from local history. Check **Trust & Coverage** for omitted sessions and read failures. |
+| Share an activity summary | [Export a profile](docs/shareable-profile.md) | A separate page of aggregate statistics. Review it before publishing. [Live example](https://mangeshraut712.github.io/codex-insights/) |
 
-- **Private workflow report.** Type `$insights` in Codex for an HTML report on your projects, tools, friction, and what to try next. It runs locally with zero model calls by default.
-- **Shareable Codex profile.** `codex-session-insights profile` turns the stats from the Codex app's private Settings → Profile page (lifetime tokens, streaks, token activity, top skills and plugins) into a page you can publish. [Live example](https://mangeshraut712.github.io/codex-insights/).
-- **Optional scheduled updates.** `codex-session-insights schedule install` updates the CLI and skill when a new release ships, and can republish your profile on a schedule.
+With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mangeshraut712/codex-insights/HEAD/scripts/install.sh | bash
+npx @mangeshraut712/codex-insights@0.7.3 --local-only --days 7 --no-open
 ```
 
-Then start a new Codex thread and type `$insights`. Built and maintained by [Mangesh Raut](https://github.com/mangeshraut712); contributions are welcome ([CONTRIBUTING.md](CONTRIBUTING.md)).
+By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
 
-Private HTML and JSON reports from your **local** Codex sessions. Use `$insights` in Codex or the `codex-session-insights` CLI. An unspecified `$insights` request defaults to `--local-only` (deterministic metrics, **zero model calls**); the CLI still estimates before a model-assisted run unless you pass `--local-only`.
+## Project status and adoption
 
-## November 2026 status
+[Mangesh Raut](https://github.com/mangeshraut712) is the [primary maintainer](https://github.com/mangeshraut712/codex-insights/blob/main/.github/CODEOWNERS) of this community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights). He published [three GitHub releases](https://github.com/mangeshraut712/codex-insights/releases) through December 12, 2026.
 
-Verified **14 November 2026**: this public repository and bundled skill are MIT-licensed. npm publishes **0.7.1**, including paginated history and cache-privacy fixes, with GitHub Actions provenance. Fresh-cache npx version and bounded local-only app-server report checks passed. See [compatibility and validation](docs/compatibility.md).
-
-For a reproducible example that reads no personal sessions and makes no model calls, see [worked examples](docs/examples.md).
+- **[856 npm downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights)** from November 13 through December 12, 2026. Of these, 521 fell on three publication days. Repeat and automated downloads can occur throughout the month, so these figures cannot establish a user count. [Snapshot](docs/adoption.json) · [Reproduce the calculation](docs/analytics.md)
+- **Published on npm** · [v0.7.3](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.7.3) improved redaction, corrected week grouping and fixed premature completion of app-server requests. [Release workflow](https://github.com/mangeshraut712/codex-insights/actions/runs/46178229448) · [Package verification](docs/compatibility.md)
+- **On `main` after v0.7.3** · Recent fixes [keep the newest session when it moves to the archive](https://github.com/mangeshraut712/codex-insights/pull/34), [include summary overhead in token estimates](https://github.com/mangeshraut712/codex-insights/pull/35) and [prevent very long timeouts from expiring immediately](https://github.com/mangeshraut712/codex-insights/pull/37). [All four CI jobs passed](https://github.com/mangeshraut712/codex-insights/actions/runs/47997277684) on the commit containing all three fixes.
 
 ## Screenshots
 
-The framed images below are illustrative captures with example data, not live usage or billing evidence. A [fresh synthetic report capture](docs/screenshots/05-synthetic-report.png) was generated from the current renderer on 14 November 2026; its fixture dates and model-assisted labels are synthetic.
+The framed images below are illustrative captures with example data, not live usage or billing evidence. A [synthetic report capture](docs/screenshots/05-synthetic-report.png) shows the renderer as of November 14, 2026. Its dates and model-assisted labels come from a fixture.
 
 <div align="center">
 
@@ -45,9 +49,7 @@ The framed images below are illustrative captures with example data, not live us
 
 </div>
 
-This is a community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights). It is inspired by Claude Code [`/insights`](https://code.claude.com/docs/en/costs): a report on **how you work** on this machine, not a token bill. This plugin uses the `$insights` skill invocation. Mapping: [docs/claude-insights.md](docs/claude-insights.md). Claude’s `/insights` is model-assisted; ask for `--yes` only when you want that kind of narrative.
-
-The plugin follows the official Codex plugin ingestion contract (manifest, skill, storefront assets, `validate_plugin.py`). It is a community listing, not an OpenAI-published directory tab. See [docs/plugin-directory.md](docs/plugin-directory.md).
+Claude Code [`/insights`](https://code.claude.com/docs/en/costs) inspired this project. In Codex, invoke the [community plugin](docs/plugin-directory.md) with `$insights`. The [native command proposal](docs/upstream-rfc.md) is separate. See the [feature comparison](docs/claude-insights.md) for differences in coverage and model use.
 
 ## Install `$insights`
 
@@ -83,10 +85,10 @@ After the CLI is on `PATH`:
 ```bash
 codex-session-insights --local-only      # private, zero model calls
 codex-session-insights --estimate-only   # token range, no generation
-codex-session-insights --yes             # model-assisted after you confirm
+codex-session-insights --yes             # model-assisted, skips the confirmation prompt
 ```
 
-Reports write to `~/.codex/usage-data/` (Claude analogue: `~/.claude/usage-data/`):
+By default, the CLI writes these files under `~/.codex/usage-data/`.
 
 - `report.html` / `report.json` — latest run
 - `report-<stamp>.html` / `report-<stamp>.json` — timestamped copies; copies older than 30 days are removed at startup and on the next write
@@ -203,13 +205,9 @@ npm run generate:test-report
 bash scripts/install.sh
 ```
 
-Analyzer changes follow [docs/contributing-analyzers.md](docs/contributing-analyzers.md). A native `/insights` command is an unaccepted [proposal](docs/upstream-rfc.md), not a shipped Codex feature. Maintainers are **mangeshraut712** and **Cursor** only; automated GitHub dependency bots are not used.
+Read the [contributor guide](CONTRIBUTING.md) and [analyzer guidelines](docs/contributing-analyzers.md) before proposing changes. Under the contribution policy, automated GitHub dependency bots are not used to merge dependency updates. Maintainers review those changes.
 
-## Project status and adoption
-
-[Mangesh’s Merge Guide](https://github.com/mangeshraut712/mangeshs-merge-guide) handles contribution selection, testing and maintainer feedback. These are separate skills with different installation routes.
-
-npm recorded **176 downloads** during November 16–22, 2026. Downloads include repeat installs and CI. [Weekly count](https://api.npmjs.org/downloads/point/2026-11-16:2026-11-22/@mangeshraut712/codex-insights) · [Adoption data](docs/adoption.json) · [Methodology](docs/analytics.md).
+If a report misses a session, [open an issue](https://github.com/mangeshraut712/codex-insights/issues/new/choose) with a synthetic example and the version you ran. Keep private reports and session logs off public issues. You can also [support development](https://github.com/sponsors/mangeshraut712).
 
 ## End-to-end verification
 
