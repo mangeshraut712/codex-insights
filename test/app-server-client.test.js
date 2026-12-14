@@ -174,6 +174,26 @@ test('createAppServerClient rejects when initialization exceeds its timeout', as
   )
 })
 
+test('createAppServerClient clamps oversized timeouts instead of expiring after 1 ms', { timeout: 2000 }, async () => {
+  const child = createFakeChild((message, process) => {
+    if (!message.id) return
+    setTimeout(() => {
+      process.stdout.write(`${JSON.stringify({ id: message.id, result: { ok: true } })}\n`)
+    }, 20)
+  })
+
+  const client = await createAppServerClient({
+    spawnImpl: () => child,
+    timeoutMs: 2 ** 31,
+  })
+  try {
+    assert.deepEqual(await client.request('thread/list', {}), { ok: true })
+  } finally {
+    client.close()
+  }
+  assert.equal(child.killCount, 1)
+})
+
 test('createAppServerClient classifies JSON-RPC incompatibility errors as protocol failures', async () => {
   const child = createFakeChild((message, process) => {
     if (message.method === 'initialize') {
