@@ -94,6 +94,8 @@ By default, the CLI writes these files under `~/.codex/usage-data/`.
 - `report-<stamp>.html` / `report-<stamp>.json` — timestamped copies; copies older than 30 days are removed at startup and on the next write
 - `seen-sessions.json` / `session-summaries/` — journal of sessions already analyzed so later runs can reuse them
 
+With `--since`, app-server coverage counts the date-scoped population before source exclusions, matching the legacy adapter. Threads with unknown update timestamps remain included because their age cannot be established.
+
 HTML header coverage matches Claude: `200 sessions (412 total)` when some discovered sessions are left out (short threads, source filters, unseen cap, or reused history that still leaves newer sessions unread). HTML sections: Trust & Coverage, At a Glance, What You Work On, How You Use Codex, Impressive Things You Did, Where Things Go Wrong, Features to Try, On the Horizon, One More Thing.
 
 The interactive CLI flow is:

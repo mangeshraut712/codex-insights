@@ -741,3 +741,37 @@ test('collectAppServerThreadSummaries rejects malformed history entries as proto
     }), error => error instanceof AppServerProtocolError)
   }
 })
+
+test('date scope controls discovered and excluded-source coverage counts', async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-date-scope-'))
+  t.after(() => fs.rm(dir, { recursive: true, force: true }))
+  const threads = [
+    { ...mainThreadWithItems(), id: 'boundary', updatedAt: 1_710_000_100 },
+    { ...mainThreadWithItems(), id: 'recent', updatedAt: 1_710_000_180 },
+    makeThread({ id: 'old', updatedAt: 1_700_000_000 }),
+    makeThread({ id: 'old-child', updatedAt: 1_700_000_000, source: { subAgent: 'child' }, parentThreadId: 'recent' }),
+    makeThread({ id: 'recent-child', updatedAt: 1_710_000_180, source: { subAgent: 'child' }, parentThreadId: 'recent' }),
+  ]
+  const reads = []
+  const result = await collectAppServerThreadSummaries({
+    sinceEpochSeconds: 1_710_000_100,
+    usageDataDir: dir,
+    homeDir: dir,
+    reanalyze: true,
+    createClient: async () => ({
+      close() {},
+      async request(method, params) {
+        if (method === 'thread/list') return { data: threads, nextCursor: null }
+        if (method === 'thread/read') {
+          reads.push(params.threadId)
+          return { thread: threads.find(thread => thread.id === params.threadId) }
+        }
+        throw new Error(`Unexpected method ${method}`)
+      },
+    }),
+  })
+  assert.deepEqual(reads, ['boundary', 'recent'])
+  assert.equal(result.coverage.discovered, 3)
+  assert.equal(result.coverage.excludedSource, 1)
+  assert.equal(result.coverage.eligible, 2)
+})
