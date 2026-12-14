@@ -1,5 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import os from 'node:os'
+import path from 'node:path'
+import { promises as fs } from 'node:fs'
+import { writeReportFiles } from '../lib/report.js'
 import { buildDeterministicInsights } from '../lib/deterministic-insights.js'
 import { createSampleReport } from './fixtures/sample-report.js'
 
@@ -49,4 +53,54 @@ test('buildDeterministicInsights reports overlap without inferring switching cos
 
   assert.match(insights.interaction_style.narrative, /2 cross-session 30-minute overlaps/)
   assert.match(insights.interaction_style.narrative, /does not establish switching cost/)
+})
+
+
+test('local-only friction includes the highest counts across both charts and renders them', async () => {
+  const report = createSampleReport()
+  report.charts.toolFailures = [
+    { label: 'compile', value: 3 },
+    { label: 'lint', value: 2 },
+    { label: 'test', value: 1 },
+  ]
+  report.charts.toolErrorCategories = [{ label: 'timeout', value: 40 }]
+  const before = structuredClone(report.charts)
+  report.insights = buildDeterministicInsights(report)
+  assert.deepEqual(report.insights.friction_analysis.categories.map(item => item.category),
+    ['timeout', 'compile', 'lint'])
+  assert.match(report.insights.friction_analysis.categories[0].description, /^40 recorded events/)
+  assert.deepEqual(report.charts, before)
+
+  const outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-friction-'))
+  try {
+    const { htmlPath, jsonPath } = await writeReportFiles(report, { outDir, archiveCopies: false })
+    const html = await fs.readFile(htmlPath, 'utf8')
+    const section = html.slice(html.indexOf('id="section-friction"'))
+    const timeoutIndex = section.indexOf('<h3>timeout</h3>')
+    const compileIndex = section.indexOf('<h3>compile</h3>')
+    assert.ok(timeoutIndex >= 0 && compileIndex > timeoutIndex)
+    assert.ok(section.includes('40 recorded events'))
+    const saved = JSON.parse(await fs.readFile(jsonPath, 'utf8'))
+    assert.equal(saved.insights.friction_analysis.categories[0].category, 'timeout')
+  } finally {
+    await fs.rm(outDir, { recursive: true, force: true })
+  }
+})
+
+test('friction keeps the largest duplicate count without double-counting the charts', () => {
+  const report = createSampleReport()
+  report.charts.toolFailures = [{ label: 'timeout', value: 1 }]
+  report.charts.toolErrorCategories = [{ label: 'timeout', value: 9 }]
+  const categories = buildDeterministicInsights(report).friction_analysis.categories
+  assert.equal(categories.length, 1)
+  assert.equal(categories[0].category, 'timeout')
+  assert.match(categories[0].description, /^9 recorded events/)
+})
+
+test('friction preserves command-before-tool ordering for equal counts', () => {
+  const report = createSampleReport()
+  report.charts.toolFailures = [{ label: 'compile', value: 5 }]
+  report.charts.toolErrorCategories = [{ label: 'timeout', value: 5 }]
+  assert.deepEqual(buildDeterministicInsights(report).friction_analysis.categories.map(item => item.category),
+    ['compile', 'timeout'])
 })
