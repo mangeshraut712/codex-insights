@@ -108,6 +108,34 @@ test('collectAppServerThreadSummaries keeps the thread model and reads token usa
   })
 })
 
+test('collectAppServerThreadSummaries retains a thread when its timestamps are out of range', async () => {
+  const homeDir = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-synthetic-home-'))
+  try {
+    const invalid = { ...mainThreadWithItems(), createdAt: 8_640_000_000_000_001, updatedAt: '8640000000000001' }
+    const valid = { ...mainThreadWithItems(), id: 'valid-thread' }
+    const client = {
+      async request(method, params) {
+        if (method === 'thread/list') return { data: [invalid, valid], nextCursor: null }
+        if (method === 'thread/read') return { thread: params.threadId === invalid.id ? invalid : valid }
+        throw new Error(`Unexpected request ${method}`)
+      },
+      close() {},
+    }
+
+    const { summaries, coverage } = await collectAppServerThreadSummaries({
+      limit: 10, homeDir, usageDataDir: homeDir, createClient: async () => client,
+    })
+
+    const byId = new Map(summaries.map(summary => [summary.id, summary]))
+    assert.equal(coverage.failedToRead, 0)
+    assert.equal(byId.get(invalid.id)?.createdAt, new Date(0).toISOString())
+    assert.equal(byId.get(invalid.id)?.updatedAt, new Date(0).toISOString())
+    assert.equal(byId.get(valid.id)?.updatedAt, new Date(valid.updatedAt * 1000).toISOString())
+  } finally {
+    await fs.rm(homeDir, { recursive: true, force: true })
+  }
+})
+
 test('collectAppServerThreadSummaries paginates all source kinds and excludes subagents locally', async () => {
   const calls = []
   const client = {
