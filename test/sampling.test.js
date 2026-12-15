@@ -67,3 +67,19 @@ test('selectRepresentativeThreads buckets epoch-second timestamps into calendar 
     new Set(['alpha-w2-new', 'alpha-w1', 'beta-w1']),
   )
 })
+
+test('dated strata take priority over undated sessions within each project', () => {
+  const threads = [
+    makeThread('alpha-unknown', '/repo/alpha', null),
+    makeThread('alpha-old', '/repo/alpha', '2026-01-05T12:00:00.000Z'),
+    makeThread('alpha-recent', '/repo/alpha', '2026-01-12T12:00:00.000Z'),
+    makeThread('beta-unknown', '/repo/beta', ''),
+    makeThread('beta-dated', '/repo/beta', '2026-01-12T12:00:00.000Z'),
+    makeThread('gamma-unknown', '/repo/gamma', undefined),
+  ]
+  const ids = limit => selectRepresentativeThreads(threads, limit).map(thread => thread.id)
+
+  assert.deepEqual(ids(3), ['alpha-recent', 'beta-dated', 'gamma-unknown'])
+  assert.deepEqual(ids(4), ['alpha-recent', 'beta-dated', 'gamma-unknown', 'alpha-old'])
+  assert.deepEqual(new Set(ids(6)), new Set(threads.map(thread => thread.id)))
+})
