@@ -301,6 +301,36 @@ test('sample report fixture generates stable HTML output', async () => {
   assert.match(firstHtml, /Existing Codex Features to Try/)
 })
 
+test('report navigation only links to sections that are rendered', async t => {
+  const outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-navigation-'))
+  t.after(() => fs.rm(outDir, { recursive: true, force: true }))
+  const full = createSampleReport()
+  const sparse = createSampleReport()
+  sparse.insights = {
+    at_a_glance: sparse.insights.at_a_glance,
+    suggestions: { features_to_try: sparse.insights.suggestions.features_to_try, usage_patterns: [] },
+  }
+  const allIds = [
+    'section-trust', 'section-work', 'section-usage', 'section-wins',
+    'section-friction', 'section-features', 'section-patterns', 'section-horizon',
+  ]
+
+  for (const [report, expectedNav, expectedGlanceLinks] of [
+    [full, allIds, 4],
+    [sparse, ['section-trust', 'section-features'], 1],
+  ]) {
+    const { htmlPath } = await writeReportFiles(report, { outDir, archiveCopies: false })
+    const html = await fs.readFile(htmlPath, 'utf8')
+    const nav = html.match(/<nav class="report-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || ''
+    const anchors = [...nav.matchAll(/href="#(section-[a-z]+)"/g)].map(([, id]) => id)
+    assert.deepEqual(anchors, expectedNav)
+    assert.equal([...html.matchAll(/class="see-more"/g)].length, expectedGlanceLinks)
+    for (const [, id] of html.matchAll(/href="#(section-[a-z]+)"/g)) {
+      assert.ok(html.includes(`id="${id}"`), `Missing destination for #${id}`)
+    }
+  }
+})
+
 test('writeReportFiles redacts final JSON and HTML boundaries', async () => {
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codex-session-insights-redacted-'))
   const homeDir = '/Users/synthetic-analyst'
