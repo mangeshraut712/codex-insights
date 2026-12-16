@@ -194,3 +194,19 @@ test('profile HTML escapes chart text and exposes keyboard tabs', () => {
   assert.match(html, /ArrowRight/)
   assert.match(html, /class="sr-only"/)
 })
+
+test('daily explorer uses the last reported day and calendar windows, including missing dates', () => {
+  const profile = buildPublicProfile(createSampleReport())
+  profile.activity.daily = [
+    { date: '2026-04-01', value: 800 },
+    { date: '2026-04-24', value: 900 },
+    { date: '2026-04-25', value: 21 },
+    { date: '2026-05-01', value: 34 },
+  ]
+  const html = renderPublicProfile(profile)
+  assert.match(html, /data-period="7"[^>]*>55 /)
+  assert.match(html, /data-period="30"[^>]*>955 /)
+  assert.match(html, /<option value="2026-05-01"/)
+  profile.activity.daily = []
+  assert.doesNotMatch(renderPublicProfile(profile), /id="daily-explorer"/)
+})
