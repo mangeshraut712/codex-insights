@@ -111,3 +111,20 @@ test('readRolloutTokenUsage reports zero usage when there is nothing to read', a
   const missing = path.join(os.tmpdir(), `codex-insights-missing-${process.pid}.jsonl`)
   assert.deepEqual(await readRolloutTokenUsage(missing), emptyTokenUsage())
 })
+
+test('empty or unusable usage records do not erase the most recent snapshot', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'rollout-tokens-'))
+  try {
+    const file = path.join(dir, 'rollout.jsonl')
+    const records = [{}, [], 'unavailable', { other: 3 }, { total_tokens: -1 }, { input_tokens: true }, { total_tokens: ' ' }]
+    const lines = records.map((total_token_usage) => JSON.stringify({
+      type: 'event_msg', payload: { type: 'token_count', info: { total_token_usage } },
+    }))
+    await writeFile(file, [tokenCountEvent(300, 60), ...lines].join('\n'))
+    assert.equal((await readRolloutTokenUsage(file)).totalTokens, 360)
+    for (const usage of records) assert.equal(extractTokenSnapshot({ info: { total_token_usage: usage } }), null)
+    assert.deepEqual(extractTokenSnapshot({ info: { total_token_usage: { total_tokens: '0' } } }), emptyTokenUsage())
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
