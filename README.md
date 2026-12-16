@@ -20,7 +20,7 @@ Turn your local Codex sessions into an HTML report you can explore and JSON you 
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.7.3 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@0.7.4 --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -30,8 +30,13 @@ By default, the report is saved to `~/.codex/usage-data/report.html`. The report
 [Mangesh Raut](https://github.com/mangeshraut712) is the [primary maintainer](https://github.com/mangeshraut712/codex-insights/blob/main/.github/CODEOWNERS) of this community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights). He published [three GitHub releases](https://github.com/mangeshraut712/codex-insights/releases) through December 12, 2026.
 
 - **[856 npm downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights)** from November 13 through December 12, 2026. Of these, 521 fell on three publication days. Repeat and automated downloads can occur throughout the month, so these figures cannot establish a user count. [Snapshot](docs/adoption.json) · [Reproduce the calculation](docs/analytics.md)
-- **Published on npm** · [v0.7.3](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.7.3) improved redaction, corrected week grouping and fixed premature completion of app-server requests. [Release workflow](https://github.com/mangeshraut712/codex-insights/actions/runs/46178229448) · [Package verification](docs/compatibility.md)
-- **On `main` after v0.7.3** · Recent fixes [keep the newest session when it moves to the archive](https://github.com/mangeshraut712/codex-insights/pull/34), [include summary overhead in token estimates](https://github.com/mangeshraut712/codex-insights/pull/35) and [prevent very long timeouts from expiring immediately](https://github.com/mangeshraut712/codex-insights/pull/37). [All four CI jobs passed](https://github.com/mangeshraut712/codex-insights/actions/runs/47997277684) on the commit containing all three fixes.
+## What changed in 0.7.4
+
+- [Session counts](https://github.com/mangeshraut712/codex-insights/pull/34) keep the latest copy when a session moves to the archive. Date filters also apply to app-server coverage.
+- [Token totals](https://github.com/mangeshraut712/codex-insights/pull/46) survive an incomplete final usage record. Estimates include the overhead of summary requests.
+- Reports check that HTML and JSON point to different files and link only to sections that appear.
+
+See the [release history](https://github.com/mangeshraut712/codex-insights/releases) and [package verification notes](docs/compatibility.md).
 
 ## Screenshots
 

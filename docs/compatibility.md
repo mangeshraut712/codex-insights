@@ -1,6 +1,10 @@
 # Compatibility and validation
 
-## Published package · v0.7.3
+## Version 0.7.4
+
+Install the pinned version with `npm install -g @mangeshraut712/codex-insights@0.7.4`. Run `codex-session-insights --version` to check the installed binary. The [examples](examples.md) include synthetic data for testing without reading personal sessions.
+
+## Previous package · v0.7.3
 
 On November 28, 2026, the [release workflow](https://github.com/mangeshraut712/codex-insights/actions/runs/46178229448) published [v0.7.3](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.7.3). The [registry metadata](https://registry.npmjs.org/%40mangeshraut712%2Fcodex-insights) and [provenance record](https://registry.npmjs.org/-/npm/v1/attestations/@mangeshraut712%2fcodex-insights@0.7.3) both identify [commit c3b3a11](https://github.com/mangeshraut712/codex-insights/commit/c3b3a1172e337421764610d51bd6e95327552b72).
 
