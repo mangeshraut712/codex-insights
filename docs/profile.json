@@ -3,11 +3,11 @@
   "name": "Mangesh Raut",
   "handle": "mangeshraut712",
   "intro": "Account-wide Codex activity, shared by choice.",
-  "generatedAt": "2026-12-17T05:34:08.385Z",
+  "generatedAt": "2026-12-17T17:34:21.451Z",
   "stats": [
     {
       "label": "Lifetime tokens",
-      "value": "31.9B"
+      "value": "33.2B"
     },
     {
       "label": "Peak tokens",
@@ -224,7 +224,7 @@
       },
       {
         "date": "2026-12-16",
-        "value": 627234599
+        "value": 1849132628
       }
     ],
     "weekly": [
@@ -258,7 +258,7 @@
       },
       {
         "date": "2026-12-13",
-        "value": 5783195166
+        "value": 7005093195
       }
     ],
     "cumulative": [
@@ -456,7 +456,7 @@
       },
       {
         "date": "2026-12-16",
-        "value": 31941918430
+        "value": 33163816459
       }
     ]
   },
@@ -471,7 +471,7 @@
         },
         {
           "label": "Most used reasoning",
-          "value": "Medium · 42%"
+          "value": "Medium · 41%"
         },
         {
           "label": "Skills explored",
@@ -479,11 +479,11 @@
         },
         {
           "label": "Total skills used",
-          "value": "4,644"
+          "value": "4,655"
         },
         {
           "label": "Total chats",
-          "value": "2,888"
+          "value": "3,089"
         }
       ]
     },
@@ -494,22 +494,22 @@
         {
           "label": "unified-computer-use",
           "prefix": "@",
-          "value": "17,596 runs"
+          "value": "17,688 runs"
         },
         {
           "label": "GitHub",
           "prefix": "@",
-          "value": "5,731 runs"
+          "value": "5,757 runs"
         },
         {
           "label": "codex-app-tools",
           "prefix": "@",
-          "value": "4,540 runs"
+          "value": "5,158 runs"
         },
         {
           "label": "Gmail",
           "prefix": "@",
-          "value": "2,134 runs"
+          "value": "2,148 runs"
         },
         {
           "label": "Threads",
@@ -519,5 +519,5 @@
       ]
     }
   ],
-  "footer": "Codex account stats as of 2026-12-16, across all devices. Aggregates only; this snapshot does not update automatically."
+  "footer": "Codex account stats as of 2026-12-17, across all devices. Aggregates only; this snapshot does not update automatically."
 }
