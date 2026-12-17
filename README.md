@@ -33,9 +33,20 @@ Ask `$insights` to “Review my last seven days locally. Show one recurring obst
 
 ## Project status and adoption
 
-[Mangesh Raut](https://github.com/mangeshraut712) is the [primary maintainer](https://github.com/mangeshraut712/codex-insights/blob/main/.github/CODEOWNERS) of this community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights). He published [three GitHub releases](https://github.com/mangeshraut712/codex-insights/releases) through December 12, 2026.
+[Mangesh Raut](https://github.com/mangeshraut712) is the [primary maintainer](https://github.com/mangeshraut712/codex-insights/blob/main/.github/CODEOWNERS) of this community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights).
 
-- **[856 npm downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights)** from November 13 through December 12, 2026. Of these, 521 fell on three publication days. Repeat and automated downloads can occur throughout the month, so these figures cannot establish a user count. [Snapshot](docs/adoption.json) · [Reproduce the calculation](docs/analytics.md)
+<!-- adoption:start -->
+
+| UTC dates | npm downloads |
+| --- | ---: |
+| 2026-12-16 | [170](https://api.npmjs.org/downloads/point/2026-12-16:2026-12-16/@mangeshraut712/codex-insights) |
+| 2026-12-10 to 2026-12-16 | [496](https://api.npmjs.org/downloads/point/2026-12-10:2026-12-16/@mangeshraut712/codex-insights) |
+| 2026-12-03 to 2026-12-09 | [51](https://api.npmjs.org/downloads/point/2026-12-03:2026-12-09/@mangeshraut712/codex-insights) |
+| 2026-11-17 to 2026-12-16 | [1,033](https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/@mangeshraut712/codex-insights) |
+
+<!-- adoption:end -->
+
+The windows overlap. Repeat and automated downloads count. The totals cannot tell us how many people installed the skill or ran a report. [Snapshot](docs/adoption.json) · [How to verify](docs/analytics.md)
 
 ## What changed in 0.8.0
 

@@ -1,8 +1,24 @@
 # Adoption analytics
 
-## Check the November 13 – December 12, 2026 snapshot
+## Read the [current snapshot](adoption.json)
 
-npm recorded [856 downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights) of `@mangeshraut712/codex-insights` over 30 days. These counts exclude the unscoped upstream package. The README badge and the snapshot’s rolling URL follow different moving windows. Use the fixed dates below to reproduce the historical count.
+The [README table](../README.md#project-status-and-adoption) uses one UTC cutoff for the last complete day, the seven days ending on that day, the preceding seven days and the last 30 days. Compare the two weeks directly. Adding all four rows would count some downloads more than once.
+
+The npm badge can lag behind fixed-date queries. For example, on December 17, 2026 the rolling week ended December 15 with [328 downloads](https://api.npmjs.org/downloads/point/2026-12-09:2026-12-15/@mangeshraut712/codex-insights). The week ending December 16 had [496](https://api.npmjs.org/downloads/point/2026-12-10:2026-12-16/@mangeshraut712/codex-insights). Both windows predate version 0.8.0. A release date alone cannot establish which version people downloaded.
+
+## Refresh the counts
+
+Run `npm run metrics` from the repository root with Python 3.9+, an authenticated GitHub CLI and network access. The default cutoff is yesterday in UTC. To reproduce a prior window, run `npm run metrics -- --through 2026-12-16`. The date controls download windows only. GitHub counters and the registry version reflect retrieval time.
+
+The script compares all four fixed-date totals with 30 daily values. Missing dates, duplicate days, mismatched packages and conflicting totals stop the update before either file changes. If npm is still processing yesterday's figures, retry later. Review `git diff -- README.md docs/adoption.json` before publishing. No scheduled task or tracking code is installed.
+
+- npm counts downloads of the scoped package across versions. Repeated and automated requests can count. These totals cannot measure unique users, plugin installs through GitHub or reports generated.
+- GitHub stars, forks and published release counts describe the repository. Release asset counts exclude drafts, automatic source archives, clones and npm downloads.
+- Private traffic data and session history stay out of the public snapshot. See [validation](compatibility.md) for installation and report checks.
+
+## Historical example for November 13 – December 12, 2026
+
+npm recorded [856 downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights) of `@mangeshraut712/codex-insights` over 30 days. These counts exclude the unscoped upstream package. Use the fixed dates below to reproduce the historical count.
 
 | UTC dates | npm downloads |
 | --- | ---: |
@@ -38,16 +54,3 @@ assert sum(by_date.values()) == total == 856
 assert on_release == {"2026-11-14": 246, "2026-11-20": 103, "2026-11-28": 172}
 assert total - sum(on_release.values()) == 335
 ```
-
-## Refresh the aggregate counts
-
-The machine-readable [snapshot](adoption.json) records its UTC retrieval time and source URLs. It contains public aggregate counts only; the installer sends no tracking events.
-
-- **Stars and forks:** current GitHub repository counters, not people actively using the skill.
-- **Release asset downloads:** sum across every page of GitHub releases. This excludes source archives, repository clones and npm downloads. Repeat downloads are included.
-- **npm downloads:** the npm API’s last-month window, including its start/end dates when available. Downloads are not unique users or successful installs. A missing package is `not_published` and its download value is `null`, never an invented zero.
-- API failures abort refresh and preserve the previous snapshot. Its date stays unchanged. Registry existence does not establish package quality or successful invocation.
-
-Refresh from the repository root with `npm run metrics` (Python 3.9+, authenticated GitHub CLI and network access required). Review and commit `docs/adoption.json`; update any dated README summary from the same snapshot. No recurring job is installed.
-
-Assess report accuracy and coverage separately using the [synthetic examples](examples.md) and [validation results](compatibility.md).

@@ -1,22 +1,46 @@
 {
-  "checked_at": "2026-12-13T19:02:35.698962+00:00",
+  "checked_at": "2026-12-17T11:50:32.876102+00:00",
   "repository": "mangeshraut712/codex-insights",
   "github": {
     "source": "https://api.github.com/repos/mangeshraut712/codex-insights",
     "stars": 0,
     "forks": 0,
+    "published_releases": 5,
     "release_asset_downloads_lifetime": 0
   },
   "npm": {
     "package": "@mangeshraut712/codex-insights",
     "source": "https://registry.npmjs.org/%40mangeshraut712%2Fcodex-insights",
     "status": "published",
-    "downloads_source": "https://api.npmjs.org/downloads/point/last-month/%40mangeshraut712%2Fcodex-insights",
+    "daily_source": "https://api.npmjs.org/downloads/range/2026-11-17:2026-12-16/@mangeshraut712/codex-insights",
     "last_month": {
-      "downloads": 856,
-      "start": "2026-11-13",
-      "end": "2026-12-12",
+      "downloads": 1033,
+      "start": "2026-11-17",
+      "end": "2026-12-16",
       "package": "@mangeshraut712/codex-insights"
-    }
+    },
+    "downloads_source": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/@mangeshraut712/codex-insights",
+    "last_week": {
+      "downloads": 496,
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "package": "@mangeshraut712/codex-insights"
+    },
+    "last_week_source": "https://api.npmjs.org/downloads/point/2026-12-10:2026-12-16/@mangeshraut712/codex-insights",
+    "previous_week": {
+      "downloads": 51,
+      "start": "2026-12-03",
+      "end": "2026-12-09",
+      "package": "@mangeshraut712/codex-insights"
+    },
+    "previous_week_source": "https://api.npmjs.org/downloads/point/2026-12-03:2026-12-09/@mangeshraut712/codex-insights",
+    "last_day": {
+      "downloads": 170,
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "package": "@mangeshraut712/codex-insights"
+    },
+    "last_day_source": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-16/@mangeshraut712/codex-insights",
+    "latest_version": "0.8.0"
   }
 }
