@@ -19,6 +19,6 @@ codex-session-insights --local-only --no-open
 - OS:
 - Node.js:
 - Codex CLI:
-- `codex-session-insights` version (`npm ls -g codex-session-insights` or git SHA):
+- `codex-session-insights` version (`codex-session-insights --version` or git SHA):
 
 Do not paste transcripts, credentials, or `report.json` contents.

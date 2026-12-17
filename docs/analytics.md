@@ -1,5 +1,8 @@
 # Adoption analytics
 
+[Compare both skills on the public dashboard](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/). Select a period, inspect daily counts or download a CSV. Refresh checks the two public npm packages over the same 35 UTC days. The dated snapshot stays visible if the request fails. No private GitHub traffic or skill activity is included.
+
+
 ## Read the [current snapshot](adoption.json)
 
 The [README table](../README.md#project-status-and-adoption) uses one UTC cutoff for the last complete day, the seven days ending on that day, the preceding seven days and the last 30 days. Compare the two weeks directly. Adding all four rows would count some downloads more than once.

@@ -1,0 +1,46 @@
+name: Skill feedback
+description: Share one result from using Codex Insights or suggest a change.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feedback is voluntary and public. Use a synthetic example. Leave out credentials, account details, logs, transcripts, private repositories and report files.
+        For sensitive issues, follow our [security instructions](https://github.com/mangeshraut712/codex-insights/blob/main/SECURITY.md).
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which part did you try?
+      options:
+        - Installation or discovery
+        - Local analysis
+        - Report coverage or accuracy
+        - Workflow suggestions
+        - Sharing a profile
+        - Documentation or website
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - Completed the task
+        - Made some progress
+        - Got stuck
+        - Still evaluating
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What helped or got in the way?
+      description: Describe the outcome and one change that would make this easier.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version and client (optional)
+      description: Include only public version details.
