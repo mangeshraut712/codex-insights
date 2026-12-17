@@ -20,7 +20,7 @@ npm install --global @mangeshraut712/codex-insights
 codex-session-insights --local-only
 ```
 
-Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.8.0` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
+Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.9.0` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
 
 After a global install, the same flags work as `codex-session-insights`.
 
@@ -68,7 +68,7 @@ The installer refreshes the marketplace snapshot and reinstalls the plugin. Star
 
 For a plugin-only refresh after the CLI is already current, run `codex plugin marketplace upgrade codex-insights`, then remove and re-add `codex-insights@codex-insights`.
 
-Verify with `codex-session-insights --version` (expect `0.8.0` for the pinned installation above) and `codex plugin list`, then ask `$insights` to create a shareable profile.
+Verify with `codex-session-insights --version` (expect `0.9.0` for the pinned installation above) and `codex plugin list`, then ask `$insights` to create a shareable profile.
 
 In an interactive zsh terminal, paste `codex-session-insights --version` on its own line. Text such as `# should print 0.4.1` after the command can be passed as CLI arguments unless zsh's `interactivecomments` option is enabled.
 
@@ -114,6 +114,8 @@ On macOS/Linux, global executables live in the prefix's `bin` directory; on Wind
 
 If an explicit `--data-source app-server` run reports that a response exceeds the buffer limit, it stops rather than returning a partial success. The default `--data-source auto` can fall back to local legacy data and records the fallback in the report. Check Trust & Coverage before treating a report as complete; an empty report is not proof that no sessions exist. The 8 MiB per-response bound remains in place, including unfinished responses spread across chunks. Several individually valid responses arriving together do not share one size allowance. Modern threads with `historyMode: paginated` are read through turn and item pages instead of a single full-history response. Item pages are scoped to the turns enumerated for that run; turns created afterward are picked up on the next run. Older threads keep their existing full-read path. A single oversized item or legacy response can still exceed the bound. Repeated history cursors and items for an unexpected turn fail explicitly instead of returning partial history.
 
-For an uncapped deterministic collection of the history exposed by app-server, use `--local-only --data-source app-server --days 0 --limit 0 --include-archived --reanalyze --no-open`. Add `--include-subagents` to request delegated threads. Discovery is limited to the inventory returned by app-server: some server versions can omit locally stored subagents from `thread/list` even though individual reads work. A zero failed-read count does not prove that those omitted threads were discovered. Reports still exclude short sessions and bound transcript excerpts; local-only mode makes no model calls.
+For an uncapped deterministic collection of the history exposed by app-server, use `--local-only --data-source app-server --days 0 --limit 0 --include-archived --reanalyze --no-open`. Add `--include-subagents` to request delegated threads. Discovery is limited to the inventory returned by app-server: some server versions can omit locally stored subagents from `thread/list` even though individual reads work. A zero failed-read count does not prove that those omitted threads were discovered. Local reports separate measured short sessions from conversations and bound transcript excerpts; local-only mode makes no model calls.
 
 See [release verification and compatibility](compatibility.md) for the published package, the changes on `main` and the earlier app-server checks.
+
+See [local project and worker diagnostics](usage-coverage.md) for the checkout commands and limitations.

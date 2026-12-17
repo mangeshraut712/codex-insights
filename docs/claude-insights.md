@@ -12,7 +12,7 @@ From the official docs:
 - It is not a `/usage` billing screen. `/usage` tracks tokens and plan bars; `/insights` covers projects, how you use the tool, where things go wrong, and features to try.
 - It is not available in cloud sessions.
 - When eligible, the Claude report can estimate which permission prompts auto mode could have handled. Codex Insights does not have equivalent telemetry and makes no such estimate.
-- A single run analyzes up to **200** sessions it has not seen before and skips very short ones.
+- A single run analyzes up to **200** sessions it has not seen before and separates conversational eligibility from measured activity.
 - When sessions are left out, the header shows the analyzed count with the total in parentheses, for example `200 sessions (412 total)`.
 - The latest report is `~/.claude/usage-data/report.html`. Each run also keeps a timestamped copy in that directory. Claude Code deletes reports on the same schedule as other session data: files older than `cleanupPeriodDays` (default **30**).
 - You can run it on any plan and provider. Claude’s analysis uses the same provider and account as regular sessions, and those tokens count against the plan. Sessions from other devices and claude.ai are not included.
@@ -26,7 +26,7 @@ From the official docs:
 | Local sessions on this machine | Reads this machine only. Other devices are out of scope |
 | Not in cloud sessions | Same: no remote Codex cloud history |
 | Recent sessions on this machine | `--days N` or `--since YYYY-MM-DD` |
-| Up to 200 unseen sessions; skip very short | Default `--limit 200` is the **unseen** cap. Short threads go to `excludedShort` and are journaled so later runs skip them. Previously analyzed sessions are reused from `seen-sessions.json` unless `--reanalyze` |
+| Up to 200 unseen sessions; skip very short | Default `--limit 200` is the **unseen** cap. Short threads with measured local usage contribute to accounting only. Previously analyzed sessions are reused from `seen-sessions.json` unless `--reanalyze` |
 | Header `200 sessions (412 total)` | HTML and terminal use the same shape from Trust & Coverage (`analyzed` vs `discovered`) |
 | `~/.claude/usage-data/report.html` plus timestamped copies | `~/.codex/usage-data/report.html` and `report.json`, plus `report-<stamp>.html` / `.json`. Copies older than **30** days are removed **at startup** and again when a new report is written |
 | Model-assisted by default (tokens count against the plan) | **Local-only by default** for `$insights`: zero model calls. Model-assisted requires an estimate and confirmation (`--yes` on the CLI) |
@@ -44,10 +44,10 @@ Starting in version 0.8.0, the private report can show a delivery checklist, a f
 Claude `/insights` analyzes up to 200 sessions it has not seen before. This plugin keeps a local journal at `{out-dir}/seen-sessions.json` and archived summaries under `{out-dir}/session-summaries/`. A later run:
 
 - Reuses unchanged sessions instead of calling `thread/read` again
-- Reads up to `--limit` (default 200) **unseen** substantive sessions
+- Reads up to `--limit` (default 200) **unseen** eligible sessions
 - Leaves leftover unseen sessions in `excludedUnseenOverCap` (they appear in `discovered` / the `N sessions (M total)` header)
 - Treats `--days 0` as “all local sessions” (Claude’s time window is “recent on this machine”; Codex session files also age out, so the default remains `--days 30`)
-- Accepts `--reanalyze` to ignore the journal and re-read eligible threads
+- Accepts `--reanalyze` to bypass both summary caches and re-read eligible threads
 
 ## What this plugin does not claim
 
@@ -55,3 +55,5 @@ Claude `/insights` analyzes up to 200 sessions it has not seen before. This plug
 - This is not an official OpenAI or Anthropic product.
 - Local-only reports do not infer satisfaction, goal completion, or root causes.
 - Pattern-based redaction is not a guarantee. Review files before sharing.
+
+See [local project and worker diagnostics](usage-coverage.md) for the checkout commands and limitations.

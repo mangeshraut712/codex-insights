@@ -29,7 +29,7 @@ Turn your local Codex sessions into an HTML report you can explore and JSON you 
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.8.0 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@0.9.0 --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -38,7 +38,7 @@ By default, the report is saved to `~/.codex/usage-data/report.html`. The report
 
 Ask `$insights` to “Review my last seven days locally. Show one recurring obstacle, a prompt I can reuse and how to tell whether it helped.”
 
-[Codex Insights 0.8.0](docs/install.md) adds offline suggestions inspired by [Claude Code /insights](docs/claude-insights.md). For example, repeated Git activity can surface a proposed `AGENTS.md` check that distinguishes tested changes from verified delivery. Sessions with overlapping command and tool errors count once. Missing coverage takes priority, and one noisy session alone cannot trigger a recurring-workflow suggestion.
+[Codex Insights 0.9.0](docs/install.md) includes offline suggestions inspired by [Claude Code /insights](docs/claude-insights.md). For example, repeated Git activity can surface a proposed `AGENTS.md` check that distinguishes tested changes from verified delivery. Sessions with overlapping command and tool errors count once. Missing coverage takes priority, and one noisy session alone cannot trigger a recurring-workflow suggestion.
 
 ## Project status and adoption
 
@@ -56,6 +56,10 @@ Ask `$insights` to “Review my last seven days locally. Show one recurring obst
 <!-- adoption:end -->
 
 The windows overlap. Repeat and automated downloads count. The totals cannot tell us how many people installed the skill or ran a report. [Snapshot](docs/adoption.json) · [How to verify](docs/analytics.md)
+
+## What changed in 0.9.0
+
+Local reports now count modern user messages, reconcile response and cumulative token records, and separate usage from conversation eligibility. Add `--include-subagents` to account for delegated work without direct prompts. Run `codex-session-insights doctor` to inspect missing data or `codex-session-insights compare --days 30` to compare activity by session update date. See [coverage limits and project filtering](docs/usage-coverage.md).
 
 ## What changed in 0.8.0
 
@@ -140,6 +144,8 @@ The interactive CLI flow is:
 
 ## Usage
 
+For local accounting, see [project and worker diagnostics](docs/usage-coverage.md). Version 0.9.0 adds `doctor`, `compare --days 30`, `--project-root` and `--breakdown direction`. Local reports account for short sessions with measured usage and distinguish the conversation sample. Use `--reanalyze` to bypass both caches.
+
 ```bash
 codex-session-insights --preset lite
 codex-session-insights --days 7 --limit 20 --facet-limit 8 --estimate-only
@@ -168,7 +174,7 @@ Without a global install, prefix the same flags with `npx @mangeshraut712/codex-
 ## Defaults
 
 - `days`: `30` (`0` = all local sessions on this machine)
-- `limit`: `200` (max **unseen** substantive sessions to read this run; earlier analyses are reused)
+- `limit`: `200` (max **unseen** eligible sessions to read this run; earlier analyses are reused)
 - `facet-limit`: `50` (uncached per-thread facet analyses in one report)
 - `provider`: `codex-cli`
 - `facet-model` / `fast-section-model`: `gpt-5.4-mini`

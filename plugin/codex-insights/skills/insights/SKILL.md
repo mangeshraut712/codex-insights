@@ -5,7 +5,7 @@ license: MIT
 metadata:
   short-description: Private reports from local Codex sessions
   author: mangeshraut712
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Codex Insights
@@ -45,7 +45,7 @@ If the user does not name a mode, use **local-only**.
 
 Honor user-supplied scope, output, language, data-source, archive, and subagent flags. Keep `--data-source auto` unless they ask to fail closed on app-server incompatibility (`--data-source app-server`) or to force the legacy reader.
 
-Defaults that match Claude Code `/insights` population rules: this machine only, `--limit 200` unseen sessions, skip very short sessions, reuse previously analyzed sessions, HTML header `analyzed sessions (discovered total)` when some are left out. `--days 0` includes all local sessions. `--since YYYY-MM-DD` limits the report to sessions updated on or after that local date and cannot be combined with `--days`. `--reanalyze` ignores the seen-session journal.
+Defaults that match Claude Code `/insights` population rules: this machine only, `--limit 200` unseen sessions, separate short sessions from conversations, reuse previously analyzed sessions, HTML header `analyzed sessions (discovered total)` when some are left out. `--days 0` includes all local sessions. `--since YYYY-MM-DD` limits the report to sessions updated on or after that local date and cannot be combined with `--days`. `--reanalyze` bypasses the journal and session summary cache.
 
 ## Interpret a report
 
@@ -77,3 +77,9 @@ Use the installed CLI’s `--help` to confirm options. Keep local-only analysis 
 Distinguish project adoption (public npm/GitHub counters) from the user’s private workflow metrics. Neither download counts nor successful fixture tests establish report accuracy or productivity gains.
 
 For OSS work, use Insights to describe covered Codex activity and workflow patterns. Verify GitHub contribution counts, PR status, and merges through GitHub. Cite the GitHub snapshot and its date separately from the Insights report scope. A session or tool call does not establish a commit or other GitHub contribution.
+
+## Project and usage diagnostics
+
+For a scoped retrospective, use the bundled wrapper with `--local-only --project-root <directory> --days 0 --limit 0 --no-open`. Include delegated agents only when requested. Show primary and delegated usage, orphan workers, mixed and unattributed tokens, and the separate conversation sample. Short or promptless workers can contribute usage. Never add parent and child totals twice.
+
+Use `doctor` for incomplete coverage and `compare --days 30` for adjacent windows by session update date. Both run locally. Use `--reanalyze` to bypass both caches. `--breakdown direction` labels response usage from prompt keywords. Directory filtering cannot separate unrelated topics within a single directory. Treat failure clusters as leads and ask for independent outcome evidence.

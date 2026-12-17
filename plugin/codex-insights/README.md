@@ -17,7 +17,7 @@ Start a new Codex thread and type `$insights`. With no extra wording it builds a
 
 Ask `$insights` to create a shareable profile to export an aggregate-only `index.html` from Codex account aggregates, with a fallback to the latest local report when account stats are unavailable. Use `--source local` for machine-only data. Publishing is a separate, explicit step; see the [profile guide](https://github.com/mangeshraut712/codex-insights/blob/main/docs/shareable-profile.md).
 
-With the matching 0.8.0 CLI, the private report suggests experiments based on repeated signals, such as a focused retry or a delivery checklist. See the [selection rules](skills/insights/references/report-modes.md). For a source build install both parts from the same checkout.
+With the matching 0.9.0 CLI, the private report suggests experiments based on repeated signals, such as a focused retry or a delivery checklist. See the [selection rules](skills/insights/references/report-modes.md). For a source build install both parts from the same checkout.
 
 ## Capabilities
 

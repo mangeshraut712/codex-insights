@@ -34,7 +34,7 @@ Pattern-based redaction is defense in depth, not a guarantee. It cannot recogniz
 
 Trust & Coverage records the selected data source, discovered and eligible populations, analyzed count, reused vs unseen sessions, unseen-over-cap leftovers, source and short-thread exclusions, read failures, sampling count, fallback warnings, analysis mode, and redaction count. Missing or excluded sessions can make deterministic metrics and model narratives incomplete. The HTML header uses Claude’s shape when sessions are left out: `analyzed sessions (discovered total)`.
 
-Main interactive sessions are included by default. `--limit` (200) is the max **unseen** substantive sessions a run will newly read; previously analyzed sessions are reused from `{out-dir}/seen-sessions.json`. Very short sessions are skipped and journaled so they are not re-read. Delegated and subagent sources are excluded unless `--include-subagents` is explicit. This prevents delegated work from being attributed to the primary user by default. `--days 0` includes all local sessions; `--reanalyze` ignores the journal.
+Main interactive sessions are included by default. `--limit` (200) is the max **unseen** eligible sessions a run will newly read; previously analyzed sessions are reused from `{out-dir}/seen-sessions.json`. Short sessions with measured local activity contribute usage separately. Delegated and subagent sources are excluded unless `--include-subagents` is explicit. This prevents delegated work from being attributed to the primary user by default. `--days 0` includes all local sessions; `--reanalyze` bypasses the journal and session summary cache.
 
 ## Storage and deletion
 
@@ -47,3 +47,5 @@ rm -rf ~/.codex/usage-data ~/.codex-insights-cache
 ```
 
 If custom paths were used, delete those paths instead. This command does not delete Codex's own session history.
+
+See [local project and worker diagnostics](usage-coverage.md) for the checkout commands and limitations.

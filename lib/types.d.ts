@@ -10,6 +10,8 @@ export interface CollectionCoverage {
   discovered: number
   eligible: number
   analyzed: number
+  conversations?: number
+  diagnostics?: CountMap
   excludedShort: number
   excludedSource: number
   failedToRead: number
@@ -33,6 +35,22 @@ export interface ThreadCollection {
 }
 
 export interface SessionSummary {
+  delegated?: boolean
+  parentId?: string | null
+  conversationEligible?: boolean
+  tokenUsage?: {
+    inputTokens: number
+    cachedInputTokens: number
+    outputTokens: number
+    reasoningOutputTokens: number
+    totalTokens: number
+  }
+  accounting?: {
+    source: 'responses' | 'snapshot' | 'database' | 'unknown'
+    diagnostics: string[]
+    mixed: boolean
+    ledger: Array<{ project: string, direction: string, tokens: number }>
+  }
   id: string
   title: string
   cwd: string

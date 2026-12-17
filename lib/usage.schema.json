@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Codex Insights local-only accounting extension for report v2",
+  "type": "object",
+  "required": ["schemaVersion", "summary", "usageBreakdown", "metadata"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "summary": {
+      "type": "object",
+      "required": ["totalTokens", "totalInputTokens", "totalCachedInputTokens", "totalUncachedInputTokens", "totalOutputTokens", "totalReasoningOutputTokens"],
+      "properties": {
+        "totalTokens": {"$ref":"#/definitions/count"},
+        "totalInputTokens": {"$ref":"#/definitions/count"},
+        "totalCachedInputTokens":{"$ref":"#/definitions/count"},
+        "totalUncachedInputTokens":{"$ref":"#/definitions/count"},
+        "totalOutputTokens":{"$ref":"#/definitions/count"},
+        "totalReasoningOutputTokens":{"$ref":"#/definitions/count"}
+      }
+    },
+    "metadata": {
+      "type":"object",
+      "properties":{"coverage":{"type":"object","required":["conversations","diagnostics","warnings"],"properties":{
+        "conversations":{"$ref":"#/definitions/count"},
+        "diagnostics":{"type":"object","additionalProperties":{"$ref":"#/definitions/count"}},
+        "warnings":{"type":"array","items":{"type":"string"}}
+      }}}
+    },
+    "usageBreakdown": {
+      "type":"object",
+      "required":["primary","delegated","mixed","agents","orphans","conversationIds","directions","projects","repeated","highUsage"],
+      "properties":{
+        "primary":{"$ref":"#/definitions/count"},
+        "delegated":{"$ref":"#/definitions/count"},
+        "mixed":{"$ref":"#/definitions/count"},
+        "orphans":{"$ref":"#/definitions/count"},
+        "agents":{"type":"array","items":{"type":"object","required":["id","parentId","childIds","tokens","reason","source","outcome"],"properties":{
+          "tokens":{"$ref":"#/definitions/count"},
+          "reason":{"enum":["conversation","usage only"]},
+          "source":{"enum":["snapshot","responses","database","unknown"]},
+          "outcome":{"const":"unverified"}
+        }}},
+        "projects":{"$ref":"#/definitions/buckets"},
+        "directions":{"$ref":"#/definitions/buckets"}
+      }
+    }
+  },
+  "definitions":{
+    "count":{"type":"integer","minimum":0},
+    "buckets":{"type":"array","items":{"type":"object","required":["label","tokens"],"properties":{"label":{"type":"string"},"tokens":{"$ref":"#/definitions/count"}}}}
+  }
+}
