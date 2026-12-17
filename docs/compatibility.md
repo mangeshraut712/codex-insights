@@ -1,5 +1,9 @@
 # Compatibility and validation
 
+## Source version 0.8.0
+
+Install the [CLI and skill from the same checkout](install.md). The offline report adds optional workflow experiments and four aggregate fields under `summary` in schema 2. Older reports may lack `sessionsWithErrors`, `sessionsWithGitCommands`, `sessionsWithTokenUsage` and `peakSessionTokens`. A session with no positive token reading is excluded from concentration analysis by suppressing that comparison for the whole report. Existing `totalGitCommits` and `totalGitPushes` count command matches and cannot verify outcomes.
+
 ## Version 0.7.4
 
 Install the pinned version with `npm install -g @mangeshraut712/codex-insights@0.7.4`. Run `codex-session-insights --version` to check the installed binary. The [examples](examples.md) include synthetic data for testing without reading personal sessions.

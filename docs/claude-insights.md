@@ -11,6 +11,7 @@ From the official docs:
 - `/insights` writes an HTML report of recent sessions **on this machine**.
 - It is not a `/usage` billing screen. `/usage` tracks tokens and plan bars; `/insights` covers projects, how you use the tool, where things go wrong, and features to try.
 - It is not available in cloud sessions.
+- When eligible, the Claude report can estimate which permission prompts auto mode could have handled. Codex Insights does not have equivalent telemetry and makes no such estimate.
 - A single run analyzes up to **200** sessions it has not seen before and skips very short ones.
 - When sessions are left out, the header shows the analyzed count with the total in parentheses, for example `200 sessions (412 total)`.
 - The latest report is `~/.claude/usage-data/report.html`. Each run also keeps a timestamped copy in that directory. Claude Code deletes reports on the same schedule as other session data: files older than `cleanupPeriodDays` (default **30**).
@@ -24,7 +25,7 @@ From the official docs:
 | How you work, not token billing | Same split: the report is workflow-oriented. `--estimate-only` is the token-scope preview for a **model-assisted** run, not a substitute for Codex billing |
 | Local sessions on this machine | Reads this machine only. Other devices are out of scope |
 | Not in cloud sessions | Same: no remote Codex cloud history |
-| Fixed recent window; date filtering is an [open request](https://github.com/anthropics/claude-code/issues/29539) | `--days N` or `--since YYYY-MM-DD` |
+| Recent sessions on this machine | `--days N` or `--since YYYY-MM-DD` |
 | Up to 200 unseen sessions; skip very short | Default `--limit 200` is the **unseen** cap. Short threads go to `excludedShort` and are journaled so later runs skip them. Previously analyzed sessions are reused from `seen-sessions.json` unless `--reanalyze` |
 | Header `200 sessions (412 total)` | HTML and terminal use the same shape from Trust & Coverage (`analyzed` vs `discovered`) |
 | `~/.claude/usage-data/report.html` plus timestamped copies | `~/.codex/usage-data/report.html` and `report.json`, plus `report-<stamp>.html` / `.json`. Copies older than **30** days are removed **at startup** and again when a new report is written |
@@ -33,6 +34,10 @@ From the official docs:
 | Projects, how you use it, friction, features to try | Trust & Coverage, At a Glance, What You Work On, How You Use Codex, Impressive Things You Did, Where Things Go Wrong, Features to Try, On the Horizon, One More Thing |
 
 Privacy-first is the intentional fork from Claude’s default: unspecified `$insights` stays offline. Ask for a model-assisted report when you want Claude-style narrative sections.
+
+## Offline workflow suggestions
+
+Starting in the 0.8.0 source, the private report can show a delivery checklist, a focused retry prompt, sub-agent handoff guidance and a bounded usage experiment. The [selection rules](../plugin/codex-insights/skills/insights/references/report-modes.md) use full-session aggregates, independent of the thread preview. Suggestions stay in the private report. No instructions are written to a repository and no settings are changed.
 
 ## Incremental runs
 

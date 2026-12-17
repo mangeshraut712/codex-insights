@@ -1,6 +1,6 @@
 {
   "name": "codex-insights",
-  "version": "0.7.4",
+  "version": "0.8.0",
   "description": "Private, trust-aware reports from local Codex sessions. Community $insights skill inspired by Claude Code /insights.",
   "author": {
     "name": "mangeshraut712",
@@ -35,7 +35,7 @@
     "privacyPolicyURL": "https://github.com/mangeshraut712/codex-insights/blob/main/docs/privacy-policy.md",
     "termsOfServiceURL": "https://github.com/mangeshraut712/codex-insights/blob/main/docs/terms.md",
     "defaultPrompt": [
-      "Make a private local-only report of my Codex sessions.",
+      "Review my local sessions for recurring friction and one workflow change I can test.",
       "Estimate a model-assisted Codex insights report.",
       "Create a local shareable profile page from my Codex insights."
     ],

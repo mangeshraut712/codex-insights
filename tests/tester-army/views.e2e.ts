@@ -40,3 +40,16 @@ test('sample report recommendation checkboxes and individual/bulk copying work',
   await browser.locator('.agents-item .copy-btn').first().tap()
   await expect(browser.locator('.agents-item .copy-btn').first()).toHaveText(/Copied|Copy failed/)
 })
+
+test('offline recommendations navigate and copy without applying edits', options, async ({ app, browser }) => {
+  await browser.setViewport({ width: 375, height: 900 })
+  await app.open('/offline/')
+  await browser.locator('nav a[href="#section-patterns"]').tap()
+  await expect(browser).toHaveURL(/#section-patterns$/)
+  await expect(browser.locator('#section-patterns')).toBeVisible()
+  await expect(browser.locator('.agents-checkbox')).toHaveCount(1)
+  const copy = browser.locator('.workflow-card .copy-btn').first()
+  await copy.tap()
+  await expect(copy).toHaveText(/Copied|Copy failed/)
+  expect(await browser.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})

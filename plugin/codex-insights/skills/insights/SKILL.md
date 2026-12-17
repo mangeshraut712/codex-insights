@@ -1,16 +1,16 @@
 ---
 name: insights
-description: Generate a private report from local Codex sessions on this machine, or an opt-in shareable profile page of the user's Codex account stats (the public version of the Codex app's private profile). Use when the user asks for $insights, session insights, usage insights, a session report, shareable Codex activity profile, offline or private analysis of Codex history, or Claude-style /insights. Do not use for plan billing, token quotas, Codex /usage, cloud or other-device history, uploading full reports, editing the repo from report advice, or reading raw transcripts into chat.
+description: Review local Codex sessions for project activity, recurring errors, concentrated token use, and workflow improvements. Use for $insights, Claude-style /insights, a private session retrospective, or an opt-in shareable Codex activity profile. Do not use for plan billing, quota checks, or verifying external deliveries.
 license: MIT
 metadata:
   short-description: Private reports from local Codex sessions
   author: mangeshraut712
-  version: "0.7.4"
+  version: "0.8.0"
 ---
 
 # Codex Insights
 
-Inspired by Claude Code `/insights`: a report on **how you work** on this machine, not a billing statement. Invoke this community skill with `$insights`. Default is **local-only** (zero model calls). Claude’s `/insights` is model-assisted; we do not copy that default.
+Use `$insights` for a private review of how you work. Like [Claude Code /insights](https://code.claude.com/docs/en/costs#analyze-your-usage-patterns), cover projects, habits, friction and features worth trying. Default to local analysis with zero model calls. A Claude-style request alone does not opt into model processing.
 
 ## Hard limits
 
@@ -47,7 +47,14 @@ Honor user-supplied scope, output, language, data-source, archive, and subagent 
 
 Defaults that match Claude Code `/insights` population rules: this machine only, `--limit 200` unseen sessions, skip very short sessions, reuse previously analyzed sessions, HTML header `analyzed sessions (discovered total)` when some are left out. `--days 0` includes all local sessions. `--since YYYY-MM-DD` limits the report to sessions updated on or after that local date and cannot be combined with `--days`. `--reanalyze` ignores the seen-session journal.
 
-Read `references/report-modes.md` only when choosing flags or explaining Trust & Coverage.
+## Interpret a report
+
+Use the CLI output and only the relevant aggregate fields from the generated JSON. Never load the whole report into chat. When the user wants a review, lead with the strongest measured pattern, one limitation and one optional experiment with a way to check its effect. For a file-only request, keep the handoff short.
+
+- Read [report modes](references/report-modes.md) for the rules behind local suggestions. If the wrapper reports a version before 0.8.0, explain that offline suggestions may be unavailable. Do not silently switch to a model.
+- Separate historical session tokens, estimated analysis tokens and actual model usage. For surprising totals, compare machine, source, date window, timezone, missing readings, reuse and exclusions. A thread selected by update date can include earlier work. Never subtract account-wide totals from local rollouts or add cached input again.
+- When a user asks what shipped, distinguish work attempted from outcomes verified. A local patch, green tests, a remote push, posted feedback, a formal review request, a merge and a working deployment each need different evidence. Report unknowns explicitly. Only check external sources when requested or authorized for that purpose.
+- If the user asks how to improve, offer a copyable prompt or a proposed `AGENTS.md` line grounded in the report. Prefer one repeatable change and one measure, such as verified fixes per comparable batch. Avoid treating reviews, retries or calendar activity as completed fixes.
 
 ## After a report
 

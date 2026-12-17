@@ -37,3 +37,17 @@ Latest files: `~/.codex/usage-data/report.html` and `report.json` (Claude analog
 ## Trust & Coverage
 
 Always inspect and report the data source, discovered, eligible, analyzed, reused, unseen, unseen-over-cap, excluded-short, excluded-source, failed-to-read, sampled, fallback warnings, analysis mode, and redaction count. Do not present incomplete coverage as a complete history.
+
+## Reading local suggestions in 0.8.0 and later
+
+Use the full analyzed population in `summary`, even when the `threads` preview is empty. Treat the thresholds as prompts for experiments. They cannot identify intent or prove that a workflow is ineffective.
+
+| Evidence | What to try | How to check |
+| --- | --- | --- |
+| Failed reads, unseen sessions over the cap or missing positive token readings | Address read warnings first. Reuse the same scope and output directory for incremental runs. | Compare exclusions and analyzed counts before comparing trends. |
+| `sessionsWithErrors` ≥ 2 | Reproduce one failure, change one thing, then rerun the focused check. | Compare the failing and passing results on the same case. Failures can be intentional. Command and tool counts can overlap. |
+| `sessionsWithGitCommands` ≥ 2 | Add a delivery check to repo guidance. | Compare the tested revision with the requested destination. A push command can fail. |
+| `sessionsUsingTaskAgent` ≥ 2 | Ask for a handoff per scope, including changed files, revision, checks and blockers. | Check for overlapping edits or changes since testing. |
+| At least three sessions, all with positive token totals, and one accounts for at least half | Try a smaller batch with an explicit stopping point. | Compare like tasks by verified outcomes and recorded tokens. This does not estimate waste or savings. |
+
+Never count a single noisy session as a repeated pattern. The report cannot estimate how many permission prompts Claude auto mode would handle. Distinguish sample coverage from account activity and from another tool’s usage dashboard.
