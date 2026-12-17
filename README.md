@@ -2,6 +2,12 @@
 
 Turn your local Codex sessions into an HTML report you can explore and JSON you can analyze. See which projects had the most sessions, which tools you used and how much of your history the report covered.
 
+[Explore the dashboard](https://mangeshraut712.github.io/codex-insights/)
+
+Inspect a sample report before analyzing your own sessions. Check coverage before interpreting a missing day as inactivity.
+
+[Installation](docs/install.md) · [Examples](docs/examples.md) · [Compatibility](docs/compatibility.md)
+
 [![CI](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-brightgreen.svg)](https://nodejs.org)

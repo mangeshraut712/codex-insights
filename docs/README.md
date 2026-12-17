@@ -1,5 +1,7 @@
 # Documentation
 
+[Installation](install.md) · [Examples](examples.md) · [Compatibility](compatibility.md)
+
 Start with the [project README](../README.md) for installation and first use.
 
 - [Worked examples and reproducible screenshot](examples.md)
