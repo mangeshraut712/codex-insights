@@ -7,9 +7,11 @@ Turn your local Codex sessions into an HTML report you can explore and JSON you 
 [![Node.js](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-brightgreen.svg)](https://nodejs.org)
 [![npm downloads per week](https://img.shields.io/npm/dw/@mangeshraut712/codex-insights)](https://www.npmjs.com/package/@mangeshraut712/codex-insights)
 
-[Public downloads dashboard](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/) · [Share feedback](https://github.com/mangeshraut712/codex-insights/issues/new?template=skill-feedback.yml) (public, omit private data)
+[Explore Codex Insights](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/) · [Public downloads dashboard](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/) · [Share feedback](https://github.com/mangeshraut712/codex-insights/issues/new?template=skill-feedback.yml) (public, omit private data)
 
 [Install the skill](docs/install.md) · [Try synthetic data](docs/examples.md) · [Privacy and coverage](docs/privacy-and-trust.md) · [Maintenance and downloads](#project-status-and-adoption)
+
+If Codex Insights helped you, [star this repository](https://github.com/mangeshraut712/codex-insights) so others can find it. You can also support ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/mangeshraut712) or [Buy Me a Coffee](https://buymeacoffee.com/mangeshraut). Both skills are free.
 
 ## Choose a starting point
 
