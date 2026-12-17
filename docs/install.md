@@ -20,7 +20,7 @@ npm install --global @mangeshraut712/codex-insights
 codex-session-insights --local-only
 ```
 
-Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.7.4` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
+Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.8.0` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
 
 After a global install, the same flags work as `codex-session-insights`.
 
@@ -68,7 +68,7 @@ The installer refreshes the marketplace snapshot and reinstalls the plugin. Star
 
 For a plugin-only refresh after the CLI is already current, run `codex plugin marketplace upgrade codex-insights`, then remove and re-add `codex-insights@codex-insights`.
 
-Verify with `codex-session-insights --version` (expect `0.7.4` for the pinned installation above) and `codex plugin list`, then ask `$insights` to create a shareable profile.
+Verify with `codex-session-insights --version` (expect `0.8.0` for the pinned installation above) and `codex plugin list`, then ask `$insights` to create a shareable profile.
 
 In an interactive zsh terminal, paste `codex-session-insights --version` on its own line. Text such as `# should print 0.4.1` after the command can be passed as CLI arguments unless zsh's `interactivecomments` option is enabled.
 

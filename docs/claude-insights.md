@@ -37,7 +37,7 @@ Privacy-first is the intentional fork from Claude’s default: unspecified `$ins
 
 ## Offline workflow suggestions
 
-Starting in the 0.8.0 source, the private report can show a delivery checklist, a focused retry prompt, sub-agent handoff guidance and a bounded usage experiment. The [selection rules](../plugin/codex-insights/skills/insights/references/report-modes.md) use full-session aggregates, independent of the thread preview. Suggestions stay in the private report. No instructions are written to a repository and no settings are changed.
+Starting in version 0.8.0, the private report can show a delivery checklist, a focused retry prompt, sub-agent handoff guidance and a bounded usage experiment. The [selection rules](../plugin/codex-insights/skills/insights/references/report-modes.md) use full-session aggregates, independent of the thread preview. Suggestions stay in the private report. No instructions are written to a repository and no settings are changed.
 
 ## Incremental runs
 

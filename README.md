@@ -20,7 +20,7 @@ Turn your local Codex sessions into an HTML report you can explore and JSON you 
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.7.4 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@0.8.0 --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -29,18 +29,19 @@ By default, the report is saved to `~/.codex/usage-data/report.html`. The report
 
 Ask `$insights` to “Review my last seven days locally. Show one recurring obstacle, a prompt I can reuse and how to tell whether it helped.”
 
-The 0.8.0 [source install](docs/install.md) adds offline suggestions inspired by [Claude Code /insights](docs/claude-insights.md). For example, repeated Git activity can surface a proposed `AGENTS.md` check that distinguishes tested changes from verified delivery. Sessions with overlapping command and tool errors count once. Missing coverage takes priority, and one noisy session alone cannot trigger a recurring-workflow suggestion. The pinned 0.7.4 npm example above predates these suggestions.
+[Codex Insights 0.8.0](docs/install.md) adds offline suggestions inspired by [Claude Code /insights](docs/claude-insights.md). For example, repeated Git activity can surface a proposed `AGENTS.md` check that distinguishes tested changes from verified delivery. Sessions with overlapping command and tool errors count once. Missing coverage takes priority, and one noisy session alone cannot trigger a recurring-workflow suggestion.
 
 ## Project status and adoption
 
 [Mangesh Raut](https://github.com/mangeshraut712) is the [primary maintainer](https://github.com/mangeshraut712/codex-insights/blob/main/.github/CODEOWNERS) of this community continuation of [cosformula/codex-session-insights](https://github.com/cosformula/codex-session-insights). He published [three GitHub releases](https://github.com/mangeshraut712/codex-insights/releases) through December 12, 2026.
 
 - **[856 npm downloads](https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/@mangeshraut712/codex-insights)** from November 13 through December 12, 2026. Of these, 521 fell on three publication days. Repeat and automated downloads can occur throughout the month, so these figures cannot establish a user count. [Snapshot](docs/adoption.json) · [Reproduce the calculation](docs/analytics.md)
-## What changed in 0.7.4
 
-- [Session counts](https://github.com/mangeshraut712/codex-insights/pull/34) keep the latest copy when a session moves to the archive. Date filters also apply to app-server coverage.
-- [Token totals](https://github.com/mangeshraut712/codex-insights/pull/46) survive an incomplete final usage record. Estimates include the overhead of summary requests.
-- Reports check that HTML and JSON point to different files and link only to sections that appear.
+## What changed in 0.8.0
+
+- Private reports suggest workflow changes based on repeated patterns. For example, when several sessions hit errors, the report offers a reusable prompt for narrowing down a failure.
+- The report counts sessions with errors, Git commands and token usage across all analyzed sessions, including those outside the preview.
+- [Shared profiles](docs/shareable-profile.md) show exact daily activity and calendar totals. Workflow suggestions stay in the private report.
 
 See the [release history](https://github.com/mangeshraut712/codex-insights/releases) and [package verification notes](docs/compatibility.md).
 
