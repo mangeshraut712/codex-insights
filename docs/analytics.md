@@ -1,6 +1,6 @@
 # Adoption analytics
 
-[Compare both skills on the public dashboard](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/). Select a period, inspect daily counts or download a CSV. Refresh checks the two public npm packages over the same 35 UTC days. The dated snapshot stays visible if the request fails. No private GitHub traffic or skill activity is included.
+[Compare both skills on the public dashboard](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/). Select a period, inspect daily counts or download a CSV. Every time you open the dashboard, your browser checks both packages directly with npm for the same 35 complete UTC days. The dated snapshot stays visible if the request fails. No private GitHub traffic or skill activity is included.
 
 
 ## Read the [current snapshot](adoption.json)
