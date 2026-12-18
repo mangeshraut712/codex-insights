@@ -39,3 +39,7 @@ bash scripts/setup-github-auth.sh
 unset GH_TOKEN GITHUB_TOKEN
 bash scripts/check-github-auth.sh
 ```
+
+## Documentation map
+
+See [REPOSITORY_GUIDE.md](https://github.com/mangeshraut712/codex-insights/blob/main/REPOSITORY_GUIDE.md) for project references and documentation maintenance rules.

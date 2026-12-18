@@ -262,3 +262,5 @@ Synthetic CLI and browser journeys exercise generated reports and profiles witho
 ## License
 
 [MIT](LICENSE), including the [standalone skill license](plugin/codex-insights/skills/insights/LICENSE.txt). Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md); report sensitive vulnerabilities through [SECURITY.md](SECURITY.md).
+
+[Repository guide](https://github.com/mangeshraut712/codex-insights/blob/main/REPOSITORY_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Agent instructions](https://github.com/mangeshraut712/codex-insights/blob/main/AGENTS.md)
