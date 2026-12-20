@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { access, mkdir, mkdtemp, writeFile, appendFile, rm } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, symlink, writeFile, appendFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import {
   reconcile,
@@ -100,16 +100,21 @@ test('response ownership and overlapping sources survive abort, compaction and r
   )
 })
 
-test('canonical project roots match case-only aliases on a case-insensitive volume', async (t) => {
+test('canonical project roots match symlink and case-only aliases', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'InsightsCase-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const nested = path.join(dir, 'src')
   await mkdir(nested)
+  const link = path.join(path.dirname(dir), `${path.basename(dir)}-link`)
+  await symlink(dir, link)
+  t.after(() => rm(link, { force: true }))
   const alias = path.join(path.dirname(dir), path.basename(dir).toUpperCase())
   const insensitive = await access(alias).then(() => true, () => false)
 
   assert.equal(contains(canonical(dir), nested), true)
   assert.equal(contains(dir, nested), true)
+  assert.equal(contains(link, nested), true)
+  assert.equal(contains(canonical(dir), path.join(link, 'src')), true)
   if (!insensitive) {
     assert.equal(contains(alias, nested), false)
     return
