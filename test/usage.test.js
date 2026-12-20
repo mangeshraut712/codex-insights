@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { mkdtemp, writeFile, appendFile, rm } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, writeFile, appendFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import {
   reconcile,
@@ -98,6 +98,25 @@ test('response ownership and overlapping sources survive abort, compaction and r
     reconcile([row('a', 100), row('a', 150)], thread).accounting.diagnostics.join(' '),
     /conflict/,
   )
+})
+
+test('canonical project roots match case-only aliases on a case-insensitive volume', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'InsightsCase-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const nested = path.join(dir, 'src')
+  await mkdir(nested)
+  const alias = path.join(path.dirname(dir), path.basename(dir).toUpperCase())
+  const insensitive = await access(alias).then(() => true, () => false)
+
+  assert.equal(contains(canonical(dir), nested), true)
+  assert.equal(contains(dir, nested), true)
+  if (!insensitive) {
+    assert.equal(contains(alias, nested), false)
+    return
+  }
+  assert.equal(canonical(alias), canonical(dir))
+  assert.equal(contains(canonical(alias), nested), true)
+  assert.equal(contains(alias, nested), true)
 })
 
 test('canonical boundaries exclude sibling turns, summaries and overlapping cumulative totals', () => {
