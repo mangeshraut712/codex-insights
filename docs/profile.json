@@ -3,11 +3,11 @@
   "name": "Mangesh Raut",
   "handle": "mangeshraut712",
   "intro": "Account-wide Codex activity, shared by choice.",
-  "generatedAt": "2026-12-21T13:24:36.328Z",
+  "generatedAt": "2026-12-22T17:56:57.562Z",
   "stats": [
     {
       "label": "Lifetime tokens",
-      "value": "36.6B"
+      "value": "37.9B"
     },
     {
       "label": "Peak tokens",
@@ -19,11 +19,11 @@
     },
     {
       "label": "Current streak",
-      "value": "35 days"
+      "value": "37 days"
     },
     {
       "label": "Longest streak",
-      "value": "35 days"
+      "value": "37 days"
     }
   ],
   "activity": {
@@ -241,6 +241,14 @@
       {
         "date": "2026-12-20",
         "value": 229990033
+      },
+      {
+        "date": "2026-12-21",
+        "value": 1054485419
+      },
+      {
+        "date": "2026-12-22",
+        "value": 255724308
       }
     ],
     "weekly": [
@@ -278,7 +286,7 @@
       },
       {
         "date": "2026-12-20",
-        "value": 229990033
+        "value": 1540199760
       }
     ],
     "cumulative": [
@@ -493,6 +501,14 @@
       {
         "date": "2026-12-20",
         "value": 36608712890
+      },
+      {
+        "date": "2026-12-21",
+        "value": 37663198309
+      },
+      {
+        "date": "2026-12-22",
+        "value": 37918922617
       }
     ]
   },
@@ -507,7 +523,7 @@
         },
         {
           "label": "Most used reasoning",
-          "value": "Medium · 43%"
+          "value": "Medium · 42%"
         },
         {
           "label": "Skills explored",
@@ -515,11 +531,11 @@
         },
         {
           "label": "Total skills used",
-          "value": "4,944"
+          "value": "5,001"
         },
         {
           "label": "Total chats",
-          "value": "3,453"
+          "value": "3,474"
         }
       ]
     },
@@ -530,22 +546,22 @@
         {
           "label": "unified-computer-use",
           "prefix": "@",
-          "value": "19,348 runs"
+          "value": "20,035 runs"
         },
         {
           "label": "GitHub",
           "prefix": "@",
-          "value": "6,253 runs"
+          "value": "6,429 runs"
         },
         {
           "label": "codex-app-tools",
           "prefix": "@",
-          "value": "5,350 runs"
+          "value": "5,463 runs"
         },
         {
           "label": "Gmail",
           "prefix": "@",
-          "value": "2,264 runs"
+          "value": "2,302 runs"
         },
         {
           "label": "Threads",
@@ -555,5 +571,5 @@
       ]
     }
   ],
-  "footer": "Codex account stats as of 2026-12-21, across all devices. Aggregates only; this snapshot does not update automatically."
+  "footer": "Codex account stats as of 2026-12-22, across all devices. Aggregates only; this snapshot does not update automatically."
 }
