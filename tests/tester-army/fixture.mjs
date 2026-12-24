@@ -24,7 +24,7 @@ export async function fixture() {
   await writeFile(report, JSON.stringify(createSampleReport()))
   return { dir, home, report, cleanup: () => rm(dir, { recursive: true, force: true }),
     cli: async args => {
-      try { const r = await exec(process.execPath, [path.join(root, 'bin/codex-insights.js'), '--codex-home', home, ...args], { cwd: root, env: { ...process.env, CI: '1' }, maxBuffer: 8 * 1024 * 1024 }); return { ...r, code: 0 } }
+      try { const r = await exec(process.execPath, [path.join(root, 'bin/codex-insights.js'), '--codex-home', home, '--cache-dir', path.join(dir, 'cache'), ...args], { cwd: root, env: { ...process.env, HOME: home, USERPROFILE: home, CODEX_REPORT_LANG: 'en', CI: '1' }, maxBuffer: 8 * 1024 * 1024 }); return { ...r, code: 0 } }
       catch (e) { return { stdout: e.stdout || '', stderr: e.stderr || '', code: e.code } }
     } }
 }

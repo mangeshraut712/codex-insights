@@ -131,3 +131,23 @@ test('reuses a cached session when only its timestamp representation changes', a
   assert.equal(changed.coverage.reused, 0)
   assert.equal(reads, 1)
 })
+
+test('reuses a redacted summary on a read-only volume but requires new redactions to persist', async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'codex-insights-seen-'))
+  t.after(() => fs.rm(dir, { recursive: true, force: true }))
+  const summary = { id: 'sample', transcriptForAnalysis: 'Safe example' }
+  await persistAnalyzedSessions(dir, [summary])
+  t.mock.method(fs, 'open', async () => {
+    throw Object.assign(new Error('read only'), { code: 'EROFS' })
+  })
+  assert.equal((await readArchivedSummary(dir, summary.id)).id, summary.id)
+  if (process.platform !== 'win32') {
+    const file = archivedSummaryPath(dir, summary.id)
+    await fs.chmod(file, 0o644)
+    await assert.rejects(readArchivedSummary(dir, summary.id), { code: 'EROFS' })
+    await fs.chmod(file, 0o600)
+  }
+  summary.transcriptForAnalysis = 'Read /Users/synthetic-home/project'
+  await fs.writeFile(archivedSummaryPath(dir, summary.id), JSON.stringify({ summary }))
+  await assert.rejects(readArchivedSummary(dir, summary.id, { homeDir: '/Users/synthetic-home' }), { code: 'EROFS' })
+})
