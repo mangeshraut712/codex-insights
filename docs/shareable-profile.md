@@ -24,7 +24,7 @@ This writes `~/.codex/usage-data/profile/index.html` and `profile.json`. Name an
 
 Account stats come from the Codex app-server (`account/usage/read`) and the Codex profile endpoint on `chatgpt.com`, using the sign-in Codex already stored. If only the app-server responds, the stats row and chart are filled and the activity insights panels say they were unavailable.
 
-A local-report profile reflects that report's scope and coverage, so it is not an account-wide total:
+A local-report profile reflects that report's scope and coverage, so it is not an account-wide total. The active-day count covers the full analyzed report. When a report spans more than 366 active days, its exported activity series (including weekly and cumulative charts) contains only the latest 366 active days; the profile labels this limit. The heatmap shows the most recent year of calendar dates.
 
 ```bash
 codex-session-insights report --local-only --days 0 --no-open
