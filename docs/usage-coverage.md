@@ -8,7 +8,7 @@ codex-session-insights report --project-root . --days 0 --limit 0 --include-suba
 codex-session-insights compare --days 30 --include-subagents --limit 0
 ```
 
-Use a private output folder. The diagnostic commands `doctor` and `compare` print local findings without opening or replacing report files. They may refresh local caches. Add `--stdout-json` for structured output. No model calls are needed. The comparison groups whole sessions by last update across two adjacent windows. An old session updated today contributes its lifetime usage to the current window. Check the cap and exclusions before interpreting a difference.
+Use a private output folder. The diagnostic commands `doctor` and `compare` print local findings without opening or replacing report files. They may refresh local caches. Add `--stdout-json` for structured output. No model calls are needed. The comparison groups whole sessions by last update across two adjacent windows. An old session updated today contributes its lifetime usage to the current window. Tokens from sessions with missing update dates or dates outside both windows appear separately in `comparison.unassigned` when nonzero. They remain in the overall usage total. Check the cap and exclusions before interpreting a difference.
 
 ## Interpret the report
 
