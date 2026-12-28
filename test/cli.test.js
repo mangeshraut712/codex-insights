@@ -371,3 +371,32 @@ test('runCli removes expired report copies at startup and honors --reanalyze', a
   await assert.rejects(fs.access(staleHtml), { code: 'ENOENT' })
   await assert.rejects(fs.access(staleJson), { code: 'ENOENT' })
 })
+
+test('compare keeps undated sessions out of both windows and respects their boundaries', async t => {
+  const home = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-compare-'))
+  t.after(() => fs.rm(home, { recursive: true, force: true }))
+  const sample = createSampleReport().threads[0]
+  const clock = t.mock.method(Date, 'now', () => 1800000000000)
+  let output = ''
+  const stdout = t.mock.method(process.stdout, 'write', chunk => {
+    output += chunk
+    return true
+  })
+  await runCli(['compare', '--days', '7', '--codex-home', home, '--stdout-json'], {
+    collectThreadData: async ({ sinceEpochSeconds }) => {
+      const start = sinceEpochSeconds * 1000
+      const week = 7 * 86400000
+      // A session updated during a slow scan is current at collection completion.
+      clock.mock.mockImplementation(() => 1800000005000)
+      const dates = [start, start + week - 1, start + week, 0, start - 1, 1800000006000, 1800000004000]
+      return {
+        summaries: dates.map((ms, i) => ({
+          ...sample, id: String(i), updatedAt: new Date(ms).toISOString(),
+          tokenUsage: { ...sample.tokenUsage, totalTokens: 2 ** i },
+        })),
+      }
+    },
+  })
+  stdout.mock.restore()
+  assert.deepEqual(JSON.parse(output).comparison, { days: 7, current: 68, previous: 3, unassigned: 56 })
+})
