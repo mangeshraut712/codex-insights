@@ -56,6 +56,50 @@ test('public profile exports only approved aggregates and escapes display text',
   assert.match(html, /177|267/)
 })
 
+test('local profile counts all active report days while labelling the bounded activity series', async () => {
+  const report = createSampleReport()
+  report.metadata.days = null
+  report.metadata.coverage.analyzed = 400
+  report.metadata.coverage.discovered = 400
+  const allDays = Array.from({ length: 400 }, (_, index) => ({
+    date: new Date(Date.UTC(2025, 0, index + 1)).toISOString().slice(0, 10),
+    sessions: 1,
+  }))
+  report.metadata.dateRange = { start: allDays[0].date, end: allDays.at(-1).date }
+  report.charts.activityDays = allDays
+  // The activity series cap is intentional, but the summary covers the report's full scope.
+  const profile = buildPublicProfile(report)
+  assert.equal(profile.stats.find(stat => stat.label === 'Active days in report').value, '400')
+  assert.equal(profile.activity.daily.length, 366)
+  assert.equal(profile.activity.daily[0].date, report.charts.activityDays[34].date)
+  assert.equal(profile.activity.cumulative.at(-1).value, 366)
+  assert.match(renderPublicProfile(profile), /Exported activity series is limited to the latest 366 active days of the report/)
+
+  // Keep an exactly-at-cap report unchanged and avoid implying there was any truncation.
+  report.charts.activityDays = report.charts.activityDays.slice(-366)
+  const bounded = buildPublicProfile(report)
+  assert.equal(bounded.stats.find(stat => stat.label === 'Active days in report').value, '366')
+  assert.doesNotMatch(bounded.footer, /Exported activity series is limited to the latest/)
+
+  // Exercise the local CLI export, without contacting the account endpoint.
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'codex-insights-long-profile-'))
+  try {
+    report.charts.activityDays = allDays
+    const reportPath = path.join(dir, 'report.json')
+    await fs.writeFile(reportPath, JSON.stringify(report))
+    const outDir = path.join(dir, 'site')
+    await runCli(['profile', '--source', 'local', '--report-json', reportPath, '--out-dir', outDir], {
+      collectAccountProfile: async () => { throw new Error('must not call account endpoint') },
+    })
+    const written = JSON.parse(await fs.readFile(path.join(outDir, 'profile.json'), 'utf8'))
+    assert.equal(written.stats.find(stat => stat.label === 'Active days in report').value, '400')
+    assert.equal(written.activity.daily.length, 366)
+    assert.match(await fs.readFile(path.join(outDir, 'index.html'), 'utf8'), /Exported activity series is limited to the latest 366 active days of the report/)
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})
+
 test('public profile keeps fractional session hours', () => {
   const report = createSampleReport()
   report.summary.totalDurationHours = 1.6
