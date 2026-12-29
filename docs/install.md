@@ -13,16 +13,16 @@ codex plugin add codex-insights@codex-insights
 
 Start a **new** Codex thread and type `$insights`. With no extra wording it builds a **local-only** report (zero model calls). That is stricter than Claude Code `/insights`, which is model-assisted. Ask for an estimate or a model-assisted report when you want those routes. See [Claude Code `/insights` mapping](claude-insights.md).
 
-The 0.9.1 source skill requires explicit invocation on hosts that respect its policy. The entry file routes advanced requests to its bundled references. Keep the complete plugin together.
+The 0.9.1 skill requires explicit invocation on hosts that respect its policy. The entry file routes advanced requests to its bundled references. Keep the complete plugin together.
 
 ## CLI
 
 ```bash
-npm install --global @mangeshraut712/codex-insights
+npm install --global @mangeshraut712/codex-insights@0.9.1
 codex-session-insights --local-only
 ```
 
-Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.9.0` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
+Or without a global installation: `npx @mangeshraut712/codex-insights --local-only`. Pin `@mangeshraut712/codex-insights@0.9.1` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
 
 After a global install, the same flags work as `codex-session-insights`.
 
@@ -70,7 +70,7 @@ The installer refreshes the marketplace snapshot and reinstalls the plugin. Star
 
 For a plugin-only refresh after the CLI is already current, run `codex plugin marketplace upgrade codex-insights`, then remove and re-add `codex-insights@codex-insights`.
 
-Verify with `codex-session-insights --version` (expect `0.9.0` for the pinned installation above) and `codex plugin list`, then ask `$insights` to create a shareable profile.
+Verify with `codex-session-insights --version` (expect `0.9.1` for the pinned installation above) and `codex plugin list`, then start a fresh thread and invoke `$insights` for a local-only report.
 
 In an interactive zsh terminal, paste `codex-session-insights --version` on its own line. Text such as `# should print 0.4.1` after the command can be passed as CLI arguments unless zsh's `interactivecomments` option is enabled.
 
@@ -106,7 +106,7 @@ Installing this public package does not require npm sign-in. `npm ping` checks r
 An enabled plugin does not guarantee its companion CLI is installed. If the skill reports that it cannot locate `codex-session-insights`, run:
 
 ```bash
-npm install --global @mangeshraut712/codex-insights
+npm install --global @mangeshraut712/codex-insights@0.9.1
 codex-session-insights --version
 codex-session-insights --help
 npm config get prefix
