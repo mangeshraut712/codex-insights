@@ -1,6 +1,10 @@
 # Compatibility and validation
 
-## Version 0.9.0
+## Version 0.9.1
+
+Install or update the CLI with `npm install --global @mangeshraut712/codex-insights@0.9.1`. Verify `codex-session-insights --version` prints `0.9.1`. [Refresh the plugin separately](install.md) for the explicit `$insights` prompts and on-demand references.
+
+## Previous version 0.9.0
 
 Install with `npm install -g @mangeshraut712/codex-insights@0.9.0` and verify that `codex-session-insights --version` prints `0.9.0`. See the [skill installation instructions](install.md) to use `$insights`.
 

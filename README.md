@@ -21,8 +21,21 @@ Inspect a sample report before analyzing your own sessions. Check coverage befor
 
 - **Try it first.** Explore the [synthetic example](docs/examples.md) without reading your history, or use the local command below.
 - **Help improve it.** [Contribute a test or example](CONTRIBUTING.md), or [star Codex Insights](https://github.com/mangeshraut712/codex-insights) to help others find it.
-- **Support maintenance.** Both skills are free under the [MIT license](LICENSE). Optional support through [GitHub Sponsors](https://github.com/sponsors/mangeshraut712) or [Buy Me a Coffee](https://buymeacoffee.com/mangeshraut) helps me maintain them.
-- **Explore the other skill.** Use [Merge Guide](https://mangeshraut712.github.io/mangeshs-merge-guide/merge-guide/) to test a fix and prepare a pull request.
+- **Support maintenance.** All three skills are free under the [MIT license](LICENSE). Optional support through [GitHub Sponsors](https://github.com/sponsors/mangeshraut712) or [Buy Me a Coffee](https://buymeacoffee.com/mangeshraut) helps me maintain them.
+- **Explore the other skills.** Use [Merge Guide](https://mangeshraut712.github.io/mangeshs-merge-guide/merge-guide/) to test a fix and prepare a pull request, or [Actions Nurse](https://mangeshraut712.github.io/mangeshs-merge-guide/actions-nurse/) to investigate a CI failure.
+
+## Install or upgrade 0.9.1
+
+[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.1) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights/v/0.9.1) · [Supported Node.js versions](#requirements)
+
+For the CLI alone, use the same command for a fresh installation or an upgrade.
+
+```sh
+npm install --global @mangeshraut712/codex-insights@0.9.1
+codex-session-insights --version
+```
+
+For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/v0.9.1/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
 
 ## Choose a starting point
 
@@ -35,7 +48,7 @@ Inspect a sample report before analyzing your own sessions. Check coverage befor
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.9.0 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@0.9.1 --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -63,11 +76,11 @@ Ask `$insights` to “Review my last seven days locally. Show one recurring obst
 
 The windows overlap. Repeat and automated downloads count. The totals cannot tell us how many people installed the skill or ran a report. [Snapshot](docs/adoption.json) · [How to verify](docs/analytics.md)
 
-## Lite preview in 0.9.1
+## New in 0.9.1
 
 Invoke `$insights` explicitly. Start with a private local report. The skill keeps privacy boundaries in the entry file and reads [specialized routes](plugin/codex-insights/skills/insights/references/routes.md) only for installation, models, profiles or schedules. Use the [interpretation guide](plugin/codex-insights/skills/insights/references/interpretation.md) for deeper analysis.
 
-To try the source version after `npm ci`, run `node bin/codex-insights.js --local-only --no-open`. Use private, writable directories for `--cache-dir` and `--out-dir` in a restricted workspace. The pinned npm examples above refer to the released version.
+To try the source version after `npm ci`, run `node bin/codex-insights.js --local-only --no-open`. Use private, writable directories for `--cache-dir` and `--out-dir` in a restricted workspace. See the [two-session comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark) for the measured preview and its limits.
 
 ## What changed in 0.9.0
 
@@ -100,6 +113,8 @@ The framed images below are illustrative captures with example data, not live us
 Claude Code [`/insights`](https://code.claude.com/docs/en/costs) inspired this project. In Codex, invoke the [community plugin](docs/plugin-directory.md) with `$insights`. The [native command proposal](docs/upstream-rfc.md) is separate. See the [feature comparison](docs/claude-insights.md) for differences in coverage and model use.
 
 ## Install `$insights`
+
+With the CLI installed, add the plugin to Codex.
 
 ```bash
 codex plugin marketplace add mangeshraut712/codex-insights
