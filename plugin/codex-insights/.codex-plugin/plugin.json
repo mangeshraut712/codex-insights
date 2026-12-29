@@ -35,9 +35,9 @@
     "privacyPolicyURL": "https://github.com/mangeshraut712/codex-insights/blob/main/docs/privacy-policy.md",
     "termsOfServiceURL": "https://github.com/mangeshraut712/codex-insights/blob/main/docs/terms.md",
     "defaultPrompt": [
-      "Review my local sessions for recurring friction and one workflow change I can test.",
-      "Estimate a model-assisted Codex insights report.",
-      "Create a local shareable profile page from my Codex insights."
+      "Use $insights to review local sessions for recurring friction and one change to test.",
+      "Use $insights to estimate a model-assisted report without running it.",
+      "Use $insights to create a local profile page without uploading it."
     ],
     "brandColor": "#0F766E",
     "composerIcon": "./assets/icon.png",

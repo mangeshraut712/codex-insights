@@ -24,9 +24,9 @@ Invoke `$insights` explicitly. Never spawn subagents. If the user does not name 
 Run the trusted bundled wrapper once from the plugin root:
 `node scripts/run-insights.mjs --local-only --no-open`
 
-Honor requested scope, language, output, archive and source flags. Default to auto. Include delegated activity only on request. In a restricted workspace use a writable private `--cache-dir` and `--out-dir`. Combine the run and a compact aggregate check. Read only relevant fields from report.json: metadata.coverage, summary.totalTokens and summary.totalCachedInputTokens. Cached input is included. Session usage, report generation and plan cost differ.
+Honor requested scope, language, output, archive and source flags. Default to auto. Include delegated activity only on request. In a restricted workspace use a writable private `--cache-dir` and `--out-dir`. Combine the run and a compact aggregate check. For token checks read only these report.json fields: metadata.coverage, summary.totalTokens and summary.totalCachedInputTokens. Cached input is included. Session usage, report generation and plan cost differ.
 
-Return HTML and JSON paths, source, mode, analyzed/discovered, reuse, unseen, over-cap, warnings and redactions. Missing coverage is unknown, never a zero result. For a review add a measured pattern, limitation and testable experiment. Verify delivery separately.
+Return HTML and JSON paths, source, mode, analyzed/discovered, reuse, unseen, over-cap, warnings and redactions. Missing coverage is unknown, never a zero result. For a workflow review, read [interpretation](references/interpretation.md) and relevant aggregates such as `summary.sessionsWithErrors` and `summary.totalToolErrors`. Add a measured pattern, limitation and testable experiment. Say when evidence is insufficient. Verify delivery separately.
 
 ## Only when needed
 
