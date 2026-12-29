@@ -63,6 +63,12 @@ Ask `$insights` to “Review my last seven days locally. Show one recurring obst
 
 The windows overlap. Repeat and automated downloads count. The totals cannot tell us how many people installed the skill or ran a report. [Snapshot](docs/adoption.json) · [How to verify](docs/analytics.md)
 
+## Lite preview in 0.9.1
+
+Invoke `$insights` explicitly. Start with a private local report. The skill keeps privacy boundaries in the entry file and reads [specialized routes](plugin/codex-insights/skills/insights/references/routes.md) only for installation, models, profiles or schedules. Use the [interpretation guide](plugin/codex-insights/skills/insights/references/interpretation.md) for deeper analysis.
+
+To try the source version after `npm ci`, run `node bin/codex-insights.js --local-only --no-open`. Use private, writable directories for `--cache-dir` and `--out-dir` in a restricted workspace. The pinned npm examples above refer to the released version.
+
 ## What changed in 0.9.0
 
 Local reports now count modern user messages, reconcile response and cumulative token records, and separate usage from conversation eligibility. Add `--include-subagents` to account for delegated work without direct prompts. Run `codex-session-insights doctor` to inspect missing data or `codex-session-insights compare --days 30` to compare activity by session update date. See [coverage limits and project filtering](docs/usage-coverage.md).

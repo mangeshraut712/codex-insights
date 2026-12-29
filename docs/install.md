@@ -13,6 +13,8 @@ codex plugin add codex-insights@codex-insights
 
 Start a **new** Codex thread and type `$insights`. With no extra wording it builds a **local-only** report (zero model calls). That is stricter than Claude Code `/insights`, which is model-assisted. Ask for an estimate or a model-assisted report when you want those routes. See [Claude Code `/insights` mapping](claude-insights.md).
 
+The 0.9.1 source skill requires explicit invocation on hosts that respect its policy. The entry file routes advanced requests to its bundled references. Keep the complete plugin together.
+
 ## CLI
 
 ```bash
