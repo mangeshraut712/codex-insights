@@ -29,7 +29,7 @@ Required storefront fields this package fills:
 
 ## Skill
 
-`skills/insights/SKILL.md` is an Agent Skill: `name`, `description` (when and when not, ≤1024, no `<>`), `license`, string-only `metadata`. `agents/openai.yaml` sets `interface.display_name`, `short_description`, `brand_color`, icons, and `policy.allow_implicit_invocation: true`. `disable-model-invocation` is not set.
+`skills/insights/SKILL.md` is an Agent Skill: `name`, `description` (when and when not, ≤1024, no `<>`), `license`, string-only `metadata`. `agents/openai.yaml` sets `interface.display_name`, `short_description`, `brand_color`, icons, and `policy.allow_implicit_invocation: false`. `disable-model-invocation` is not set.
 
 ## Validate
 

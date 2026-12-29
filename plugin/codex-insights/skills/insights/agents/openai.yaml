@@ -6,4 +6,4 @@ interface:
   icon_large: "assets/logo.png"
   default_prompt: "Use $insights for a local-only report on recurring friction and one practical experiment. Do not share or upload without explicit authorization."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

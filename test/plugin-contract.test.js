@@ -66,6 +66,7 @@ test('plugin manifest and package publication metadata stay aligned', async () =
   for (const prompt of manifest.interface.defaultPrompt) {
     assert.equal(typeof prompt, 'string')
     assert.ok(prompt.trim().length > 0)
+    assert.match(prompt, /\$insights\b/)
     assert.ok(prompt.length <= 128, `defaultPrompt exceeds 128 characters: ${prompt}`)
   }
   assert.equal(manifest.author.email, 'mbr63@drexel.edu')
@@ -84,6 +85,8 @@ test('insights skill declares an invocable workflow without placeholders', async
     'skills/insights/assets/logo.png',
     'skills/insights/agents/openai.yaml',
     'skills/insights/references/report-modes.md',
+    'skills/insights/references/routes.md',
+    'skills/insights/references/interpretation.md',
     'scripts/run-insights.mjs',
     'README.md',
   ]
@@ -100,6 +103,13 @@ test('insights skill declares an invocable workflow without placeholders', async
   )
   assert.match(skill, /^---\nname: insights\n/m)
   assert.match(skill, /^license: MIT$/m)
+  assert.ok(Buffer.byteLength(skill) <= 2800)
+  assert.match(skill, /--local-only --no-open/)
+  assert.match(skill, /Never read or expose credentials/)
+  assert.match(skill, /references\/routes\.md/)
+  assert.match(skill, /references\/interpretation\.md/)
+  assert.match(skill, /For token checks .*summary\.totalCachedInputTokens/)
+  assert.match(skill, /For a workflow review, .*interpretation\.md.*summary\.sessionsWithErrors/)
   assert.match(skill, /estimate/i)
   assert.match(skill, /local-only/i)
   assert.match(skill, /model-assisted/i)
@@ -113,7 +123,7 @@ test('insights skill declares an invocable workflow without placeholders', async
   assert.ok(description.length > 0 && description.length <= 1024)
   assert.doesNotMatch(description, /[<>]/)
   assert.match(agent, /\$insights/)
-  assert.match(agent, /allow_implicit_invocation: true/)
+  assert.match(agent, /allow_implicit_invocation: false/)
   assert.match(agent, /Do not share or upload/)
   assert.match(agent, /brand_color: "#0F766E"/)
   const packageJson = JSON.parse(await fs.readFile(new URL('package.json', root), 'utf8'))
