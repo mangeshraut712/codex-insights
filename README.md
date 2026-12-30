@@ -1,12 +1,25 @@
 # Codex Insights
 
-Turn your local Codex sessions into an HTML report you can explore and JSON you can analyze. See which projects had the most sessions, which tools you used and how much of your history the report covered.
+**See where your Codex tokens go and which commands you keep retrying.**
 
-[Explore the dashboard](https://mangeshraut712.github.io/codex-insights/)
+Review a week of local sessions in a private HTML report. Check how much history the report covered, find repeated command failures and pick one workflow change to try. Export the numbers as JSON to compare runs. Local-only analysis makes no model calls.
 
-Inspect a sample report before analyzing your own sessions. Check coverage before interpreting a missing day as inactivity.
+[Explore a sample report](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#example) · [Setup](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#install) · [Compare all three skills](https://mangeshraut712.github.io/mangeshs-merge-guide/#compare)
 
-[Installation](docs/install.md) · [Examples](docs/examples.md) · [Compatibility](docs/compatibility.md)
+## What the benchmark measured
+
+Both chats generated and checked the same local report for two synthetic sessions. Each report accounted for all 3,000 historical tokens, including 1,800 cached. The table measures the chats that ran the skill. The local analyzer itself made no model calls.
+
+| Tokens per fresh chat | v0.9.0 | v0.9.1 | Change |
+| --- | ---: | ---: | ---: |
+| Startup input | 9,714 | 9,261 | 4.66% fewer |
+| **Uncached input + output** | 13,849 | 11,155 | 19.45% fewer |
+| Cached input | 47,629 | 19,694 | 58.65% fewer |
+| Total including cache | 61,478 | 30,849 | 49.82% fewer |
+
+One chat per version on the same task. Uncached input includes startup. The shared weekly meter stayed at 79% in both chats. Its rounded display cannot show exact usage per chat. **v0.9.2 is a documentation update** and was not benchmarked separately.
+
+[Full comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark) · [Per-call data](https://mangeshraut712.github.io/mangeshs-merge-guide/published-calls.csv)
 
 [![CI](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml/badge.svg)](https://github.com/mangeshraut712/codex-insights/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -15,27 +28,20 @@ Inspect a sample report before analyzing your own sessions. Check coverage befor
 
 [All skills](https://mangeshraut712.github.io/mangeshs-merge-guide/) · [Try Codex Insights](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/) · [Live npm downloads](https://mangeshraut712.github.io/mangeshs-merge-guide/analytics/) · [Share feedback](https://github.com/mangeshraut712/codex-insights/issues/new?template=skill-feedback.yml) (public, omit private data)
 
-[Install the skill](docs/install.md) · [Try synthetic data](docs/examples.md) · [Privacy and coverage](docs/privacy-and-trust.md) · [Maintenance and downloads](#project-status-and-adoption)
+[Sample dashboard](https://mangeshraut712.github.io/codex-insights/) · [Install the skill](docs/install.md) · [Try synthetic data](docs/examples.md) · [Privacy and coverage](docs/privacy-and-trust.md) · [Maintenance and downloads](#project-status-and-adoption)
 
-### Use it, contribute or support
+## Install or upgrade 0.9.2
 
-- **Try it first.** Explore the [synthetic example](docs/examples.md) without reading your history, or use the local command below.
-- **Help improve it.** [Contribute a test or example](CONTRIBUTING.md), or [star Codex Insights](https://github.com/mangeshraut712/codex-insights) to help others find it.
-- **Support maintenance.** All three skills are free under the [MIT license](LICENSE). Optional support through [GitHub Sponsors](https://github.com/sponsors/mangeshraut712) or [Buy Me a Coffee](https://buymeacoffee.com/mangeshraut) helps me maintain them.
-- **Explore the other skills.** Use [Merge Guide](https://mangeshraut712.github.io/mangeshs-merge-guide/merge-guide/) to test a fix and prepare a pull request, or [Actions Nurse](https://mangeshraut712.github.io/mangeshs-merge-guide/actions-nurse/) to investigate a CI failure.
-
-## Install or upgrade 0.9.1
-
-[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.1) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights/v/0.9.1) · [Supported Node.js versions](#requirements)
+[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.2) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights/v/0.9.2) · [Supported Node.js versions](#requirements)
 
 For the CLI alone, use the same command for a fresh installation or an upgrade.
 
 ```sh
-npm install --global @mangeshraut712/codex-insights@0.9.1
+npm install --global @mangeshraut712/codex-insights@0.9.2
 codex-session-insights --version
 ```
 
-For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/v0.9.1/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
+For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/v0.9.2/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
 
 ## Choose a starting point
 
@@ -48,7 +54,7 @@ For the CLI **and** the `$insights` skill, [review the installer](https://github
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.9.1 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@0.9.2 --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -58,6 +64,13 @@ By default, the report is saved to `~/.codex/usage-data/report.html`. The report
 Ask `$insights` to “Review my last seven days locally. Show one recurring obstacle, a prompt I can reuse and how to tell whether it helped.”
 
 [Codex Insights 0.9.0](docs/install.md) includes offline suggestions inspired by [Claude Code /insights](docs/claude-insights.md). For example, repeated Git activity can surface a proposed `AGENTS.md` check that distinguishes tested changes from verified delivery. Sessions with overlapping command and tool errors count once. Missing coverage takes priority, and one noisy session alone cannot trigger a recurring-workflow suggestion.
+
+### Use it, contribute or support
+
+- **Try it first.** Explore the [synthetic example](docs/examples.md) without reading your history, or use the local command below.
+- **Help improve it.** [Contribute a test or example](CONTRIBUTING.md), or [star Codex Insights](https://github.com/mangeshraut712/codex-insights) to help others find it.
+- **Support maintenance.** All three skills are free under the [MIT license](LICENSE). Optional support through [GitHub Sponsors](https://github.com/sponsors/mangeshraut712) or [Buy Me a Coffee](https://buymeacoffee.com/mangeshraut) helps me maintain them.
+- **Explore the other skills.** Use [Merge Guide](https://mangeshraut712.github.io/mangeshs-merge-guide/merge-guide/) to test a fix and prepare a pull request, or [Actions Nurse](https://mangeshraut712.github.io/mangeshs-merge-guide/actions-nurse/) to investigate a CI failure.
 
 ## Project status and adoption
 
@@ -76,11 +89,11 @@ Ask `$insights` to “Review my last seven days locally. Show one recurring obst
 
 The windows overlap. Repeat and automated downloads count. The totals cannot tell us how many people installed the skill or ran a report. [Snapshot](docs/adoption.json) · [How to verify](docs/analytics.md)
 
-## New in 0.9.1
+## What changed in 0.9.1
 
 Invoke `$insights` explicitly. Start with a private local report. The skill keeps privacy boundaries in the entry file and reads [specialized routes](plugin/codex-insights/skills/insights/references/routes.md) only for installation, models, profiles or schedules. Use the [interpretation guide](plugin/codex-insights/skills/insights/references/interpretation.md) for deeper analysis.
 
-To try the source version after `npm ci`, run `node bin/codex-insights.js --local-only --no-open`. Use private, writable directories for `--cache-dir` and `--out-dir` in a restricted workspace. See the [two-session comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark) for the measured preview and its limits.
+To try the source version after `npm ci`, run `node bin/codex-insights.js --local-only --no-open`. Use private, writable directories for `--cache-dir` and `--out-dir` in a restricted workspace. See the [two-session comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark) for the published measurements and their limits.
 
 ## What changed in 0.9.0
 
