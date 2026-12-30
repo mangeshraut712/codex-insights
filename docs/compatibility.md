@@ -1,8 +1,12 @@
 # Compatibility and validation
 
-## Version 0.9.1
+## Version 0.9.2
 
-Install or update the CLI with `npm install --global @mangeshraut712/codex-insights@0.9.1`. Verify `codex-session-insights --version` prints `0.9.1`. [Refresh the plugin separately](install.md) for the explicit `$insights` prompts and on-demand references.
+Install or update the CLI with `npm install --global @mangeshraut712/codex-insights@0.9.2`. Verify `codex-session-insights --version` prints `0.9.2`. [Refresh the plugin separately](install.md) for the explicit `$insights` prompts and on-demand references.
+
+## Previous version 0.9.1
+
+[0.9.1](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.1) introduced the local-first skill used in the [published comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark). The 0.9.2 documentation patch keeps that workflow.
 
 ## Previous version 0.9.0
 
