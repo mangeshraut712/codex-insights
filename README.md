@@ -30,18 +30,18 @@ One chat per version on the same task. Uncached input includes startup. The shar
 
 [Sample dashboard](https://mangeshraut712.github.io/codex-insights/) · [Install the skill](docs/install.md) · [Try synthetic data](docs/examples.md) · [Privacy and coverage](docs/privacy-and-trust.md) · [Maintenance and downloads](#project-status-and-adoption)
 
-## Install or upgrade 0.9.2
+## Install or upgrade
 
-[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.2) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights/v/0.9.2) · [Supported Node.js versions](#requirements)
+[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.2) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights) · [Supported Node.js versions](#requirements)
 
 For the CLI alone, use the same command for a fresh installation or an upgrade.
 
 ```sh
-npm install --global @mangeshraut712/codex-insights@0.9.2
+npm install --global @mangeshraut712/codex-insights@latest
 codex-session-insights --version
 ```
 
-For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/v0.9.2/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
+For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/main/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
 
 ## Choose a starting point
 
@@ -54,7 +54,7 @@ For the CLI **and** the `$insights` skill, [review the installer](https://github
 With a [supported Node.js version](#requirements) and the Codex CLI installed, run this from a terminal.
 
 ```bash
-npx @mangeshraut712/codex-insights@0.9.2 --local-only --days 7 --no-open
+npx @mangeshraut712/codex-insights@latest --local-only --days 7 --no-open
 ```
 
 By default, the report is saved to `~/.codex/usage-data/report.html`. The report can contain project names and thread titles. The `--local-only` flag skips model calls. In Codex, the community `$insights` skill uses this mode by default.
@@ -145,7 +145,7 @@ curl -fsSL https://raw.githubusercontent.com/mangeshraut712/codex-insights/HEAD/
 CLI only (no global install):
 
 ```bash
-npx @mangeshraut712/codex-insights --local-only
+npx @mangeshraut712/codex-insights@latest --local-only
 ```
 
 Update, uninstall, and from-source steps: [docs/install.md](docs/install.md).
@@ -209,7 +209,7 @@ codex-session-insights --open
 
 `auto` is the default data source: app-server first, with a visible warning if it falls back to the legacy reader. `--app-server-timeout 30000` changes the per-request timeout.
 
-Without a global install, prefix the same flags with `npx @mangeshraut712/codex-insights` (or `npx github:mangeshraut712/codex-insights`). The unscoped `codex-session-insights` npm package is an older upstream release.
+Without a global install, prefix the same flags with `npx @mangeshraut712/codex-insights@latest` (or `npx github:mangeshraut712/codex-insights`). The unscoped `codex-session-insights` npm package is an older upstream release.
 
 ## Defaults
 
