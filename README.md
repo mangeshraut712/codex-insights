@@ -43,6 +43,20 @@ codex-session-insights --version
 
 For the CLI **and** the `$insights` skill, [review the installer](https://github.com/mangeshraut712/codex-insights/blob/main/scripts/install.sh) and follow [the plugin update steps](docs/install.md). Updating the CLI alone leaves an existing plugin unchanged. Start a new thread and type `$insights` for a local-only report.
 
+## Optional compact CLI run
+
+Use a trusted matching CLI and plugin. Point the prompt at the local SKILL.md and private output directories. Request local-only mode. Keep the default workspace protections and use an isolated folder for synthetic data.
+
+For a fresh Codex CLI chat, save your task in `task.txt` with the explicit path to the local skill. Run from the trusted task directory. These flags apply to this process only.
+
+```sh
+codex exec -c 'personality="none"' --verbosity low --effort low \
+  --no-read-memories --no-subagents --disable apps --disable plugins \
+  --web-search disabled --sandbox workspace-write - < task.txt
+```
+
+The [source preview measurements](https://mangeshraut712.github.io/mangeshs-merge-guide/#compact) include startup and use additional CLI instrumentation. The published npm version has its own results. Check CLI flag support before use.
+
 ## Choose a starting point
 
 | Goal | How to start | What to expect |
