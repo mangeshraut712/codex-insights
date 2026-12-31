@@ -17,7 +17,7 @@ Both chats generated and checked the same local report for two synthetic session
 | Cached input | 47,629 | 19,694 | 58.65% fewer |
 | Total including cache | 61,478 | 30,849 | 49.82% fewer |
 
-One chat per version on the same task. Uncached input includes startup. The shared weekly meter stayed at 79% in both chats. Its rounded display cannot show exact usage per chat. **v0.9.2 is a documentation update** and was not benchmarked separately.
+One chat per version on the same task. Uncached input includes startup. The shared weekly meter stayed at 79% in both chats. Its rounded display cannot show exact usage per chat. **v0.9.3 is a documentation update** and was not benchmarked separately.
 
 [Full comparison](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#benchmark) · [Per-call data](https://mangeshraut712.github.io/mangeshs-merge-guide/published-calls.csv)
 
@@ -32,7 +32,7 @@ One chat per version on the same task. Uncached input includes startup. The shar
 
 ## Install or upgrade
 
-[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.2) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights) · [Supported Node.js versions](#requirements)
+[GitHub release](https://github.com/mangeshraut712/codex-insights/releases/tag/v0.9.3) · [npm package](https://www.npmjs.com/package/@mangeshraut712/codex-insights) · [Supported Node.js versions](#requirements)
 
 For the CLI alone, use the same command for a fresh installation or an upgrade.
 
