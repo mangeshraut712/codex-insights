@@ -6,6 +6,8 @@ Review a week of local sessions in a private HTML report. Check how much history
 
 [Explore a sample report](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#example) · [Setup](https://mangeshraut712.github.io/mangeshs-merge-guide/insights/#install) · [Compare all three skills](https://mangeshraut712.github.io/mangeshs-merge-guide/#compare)
 
+**[Get started with the three free tools](https://mangeshraut712.github.io/mangeshs-merge-guide/start/#usage)** · Review seven days of local sessions without a model call.
+
 ## What the benchmark measured
 
 Both chats generated and checked the same local report for two synthetic sessions. Each report accounted for all 3,000 historical tokens, including 1,800 cached. The table measures the chats that ran the skill. The local analyzer itself made no model calls.
