@@ -13,7 +13,7 @@ codex plugin add codex-insights@codex-insights
 
 Start a **new** Codex thread and type `$insights`. With no extra wording it builds a **local-only** report (zero model calls). That is stricter than Claude Code `/insights`, which is model-assisted. Ask for an estimate or a model-assisted report when you want those routes. See [Claude Code `/insights` mapping](claude-insights.md).
 
-The 0.9.2 skill requires explicit invocation on hosts that respect its policy. The entry file routes advanced requests to its bundled references. Keep the complete plugin together.
+The 0.9.3 skill requires explicit invocation on hosts that respect its policy. The entry file routes advanced requests to its bundled references. Keep the complete plugin together.
 
 ## CLI
 
@@ -22,7 +22,7 @@ npm install --global @mangeshraut712/codex-insights@latest
 codex-session-insights --local-only
 ```
 
-Or without a global installation: `npx @mangeshraut712/codex-insights@latest --local-only`. Pin `@mangeshraut712/codex-insights@0.9.2` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
+Or without a global installation: `npx @mangeshraut712/codex-insights@latest --local-only`. Pin `@mangeshraut712/codex-insights@0.9.3` for a reproducible release. The unscoped `codex-session-insights` package is an older upstream release. The GitHub source route remains `npx github:mangeshraut712/codex-insights --local-only`.
 
 After a global install, the same flags work as `codex-session-insights`.
 

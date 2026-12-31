@@ -1,6 +1,10 @@
 # Compatibility and validation
 
-## Version 0.9.2
+## Version 0.9.3
+
+Use `npm install --global @mangeshraut712/codex-insights@latest` to install or upgrade the CLI. [Refresh the plugin separately](install.md).
+
+## Previous version 0.9.2
 
 Install or update the CLI with `npm install --global @mangeshraut712/codex-insights@0.9.2`. Verify `codex-session-insights --version` prints `0.9.2`. [Refresh the plugin separately](install.md) for the explicit `$insights` prompts and on-demand references.
 

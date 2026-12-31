@@ -13,13 +13,13 @@ codex plugin add codex-insights@codex-insights
 
 Start a new Codex thread and type `$insights`. With no extra wording it builds a **local-only** report (zero model calls).
 
-`$insights` runs the `codex-session-insights` CLI. Install that CLI as well (`npm install --global @mangeshraut712/codex-insights@0.9.2`). On macOS, the wrapper also searches `/opt/homebrew/bin` and `~/.local/bin` because Codex Desktop often has a stripped `PATH`.
+`$insights` runs the `codex-session-insights` CLI. Install that CLI as well (`npm install --global @mangeshraut712/codex-insights@latest`). On macOS, the wrapper also searches `/opt/homebrew/bin` and `~/.local/bin` because Codex Desktop often has a stripped `PATH`.
 
 Ask `$insights` to create a shareable profile to export an aggregate-only `index.html` from Codex account aggregates, with a fallback to the latest local report when account stats are unavailable. Use `--source local` for machine-only data. Publishing is a separate, explicit step; see the [profile guide](https://github.com/mangeshraut712/codex-insights/blob/main/docs/shareable-profile.md).
 
-With the matching 0.9.2 CLI, the private report suggests experiments based on repeated signals, such as a focused retry or a delivery checklist. See the [selection rules](skills/insights/references/report-modes.md). For a source build install both parts from the same checkout.
+With the matching 0.9.3 CLI, the private report suggests experiments based on repeated signals, such as a focused retry or a delivery checklist. See the [selection rules](skills/insights/references/report-modes.md). For a source build install both parts from the same checkout.
 
-For an existing installation, [refresh the plugin and CLI](https://github.com/mangeshraut712/codex-insights/blob/v0.9.2/docs/install.md) and start a new thread.
+For an existing installation, [refresh the plugin and CLI](https://github.com/mangeshraut712/codex-insights/blob/v0.9.3/docs/install.md) and start a new thread.
 
 ## Capabilities
 
