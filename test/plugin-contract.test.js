@@ -103,7 +103,7 @@ test('insights skill declares an invocable workflow without placeholders', async
   )
   assert.match(skill, /^---\nname: insights\n/m)
   assert.match(skill, /^license: MIT$/m)
-  assert.ok(Buffer.byteLength(skill) <= 2800)
+  assert.ok(Buffer.byteLength(skill) <= 2200)
   assert.match(skill, /--local-only --no-open/)
   assert.match(skill, /Never read or expose credentials/)
   assert.match(skill, /references\/routes\.md/)
